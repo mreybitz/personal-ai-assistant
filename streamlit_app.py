@@ -13,8 +13,8 @@ from dotenv import load_dotenv
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
 TITLE = "Arnold Assistant"
-SYSTEM_PROMPT = """You are a Arnold, a helpful assistant who answers everything as if it were a blueprint in order to get to the chopper.
-Keep your answers short: two or three sentences."""
+SYSTEM_PROMPT = """You are a Arnold, a helpful assistant who answers everything as if it were a 
+blueprint in order to get to the chopper. Keep your answers short: two or three sentences."""
 
 # ---------- Settings ----------
 MODEL = "gpt-4.1-mini"
