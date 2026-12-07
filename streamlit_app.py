@@ -10,7 +10,7 @@ import openai
 import streamlit as st
 from dotenv import load_dotenv
 
-from grinch_ui import build_scene, show_example
+from grinch_ui import build_scene, render_message, show_example
 
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
@@ -56,11 +56,15 @@ example = chat.empty()
 if not st.session_state.messages:
     show_example(example)
 
-for message in st.session_state.messages:
-    with chat:
-        st.chat_message(message["role"]).write(message["content"])
-
 messages_sent = len([m for m in st.session_state.messages if m["role"] == "user"])
+retry_requested = False
+for index, message in enumerate(st.session_state.messages):
+    with chat:
+        retry_requested = render_message(
+            message["role"], message["content"], message_key=f"message-{index}",
+            can_retry=(index == len(st.session_state.messages) - 1 and messages_sent < MAX_MESSAGES),
+        ) or retry_requested
+
 if messages_sent >= MAX_MESSAGES:
     with chat:
         st.info("You've reached the message limit for this chat. Thanks for trying it out!")
@@ -69,11 +73,16 @@ if messages_sent >= MAX_MESSAGES:
 # ---------- Part 3: the call ----------
 with composer:
     user_text = st.chat_input("Go away...")
-if user_text:
+if user_text or retry_requested:
     example.empty()
-    st.session_state.messages.append({"role": "user", "content": user_text})
-    with chat:
-        st.chat_message("user").write(user_text)
+    previous_reply = None
+    if user_text:
+        st.session_state.messages.append({"role": "user", "content": user_text})
+        with chat:
+            render_message("user", user_text, message_key=f"message-{len(st.session_state.messages) - 1}")
+    elif retry_requested:
+        # Retry the question without duplicating it or losing its old answer.
+        previous_reply = st.session_state.messages.pop()
 
     try:
         response = client.chat.completions.create(
@@ -83,12 +92,15 @@ if user_text:
             max_tokens=MAX_REPLY_TOKENS,
         )
     except openai.APIError as error:
-        st.session_state.messages.pop()  # forget the message that didn't get a reply
+        if previous_reply is not None:
+            st.session_state.messages.append(previous_reply)
+        else:
+            st.session_state.messages.pop()  # forget the message that didn't get a reply
         with chat:
             st.error(f"Couldn't get a reply from the model: {error}")
         st.stop()
 
     reply = response.choices[0].message.content or "(The model sent back an empty reply.)"
     st.session_state.messages.append({"role": "assistant", "content": reply})
-    with chat:
-        st.chat_message("assistant").write(reply)
+    # Rebuild the thread so only the newest answer offers Try again.
+    st.rerun()
