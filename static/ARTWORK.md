@@ -48,9 +48,10 @@ illustrated page dimensions or the chat-only scrolling behavior.
 
 `grinch-scenery.png` is an edited 1024 x 1536 plate with Grinch footprints,
 broken ornaments and abandoned presents in the foreground snow, festive
-lights and garlands on the side houses, and an empty snowy mountaintop.
-The footprints are small, playful barefoot impressions with rounded toes.
-The green foreground curl, stray gold cap beside the red bauble, and extra
-mountain hump are removed. CSS uses only these scenery regions, including
+lights and garlands on the side houses, and a snowy mountain without houses.
+The latest approved version adds a large broken present at the lower left,
+restores one foreground mountain hump, and uses solid curved Grinch-foot
+impressions without separate toe marks. The green foreground curl and
+stray gold cap beside the red bauble remain removed. CSS uses only these scenery regions, including
 a small patch outside the bar's left edge. The message bar retains its
 original reference background, borders, dimensions, controls, and positioning.
