@@ -103,9 +103,11 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   inset: 0;
   z-index: 1;
   background: url("app/static/grinch-scenery.png") center 47.256098% / 100% 174.545455% no-repeat;
+  /* Continue the restored mountain below the masthead while preserving the frame. */
   mask-image: linear-gradient(to right, #000 5.8%, transparent 7.5%, transparent 92.5%, #000 94%),
-              linear-gradient(to bottom, transparent 33%, #000 40%, #000 84%, transparent 92%);
-  mask-composite: intersect;
+              linear-gradient(to bottom, transparent 33%, #000 40%, #000 84%, transparent 92%),
+              radial-gradient(ellipse 22% 14% at 100% 0%, #000 60%, transparent 100%);
+  mask-composite: intersect, add;
   pointer-events: none;
 }
 .st-key-grinch-messages.stVerticalBlock {
