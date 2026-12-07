@@ -105,8 +105,22 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   border-radius: 0;
   box-sizing: border-box;
 }
+.st-key-grinch-messages [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
 .st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] {
-  display: none;
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 0;
+  background: url("app/static/grinch-avatar.png") center / contain no-repeat;
+}
+.st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] > * {
+  visibility: hidden;
 }
 .st-key-grinch-messages [data-testid="stChatMessageContent"] {
   min-width: 0;
@@ -117,13 +131,6 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 }
 .st-key-grinch-messages [data-testid="stChatMessageContent"] [data-testid="stVerticalBlock"] {
   gap: .55rem;
-}
-.st-key-grinch-messages .grinch-sender {
-  /* The approved icon and wordmark stay together, including every fur tip. */
-  width: 120px;
-  max-width: 100%;
-  aspect-ratio: 2172 / 724;
-  background: url("app/static/grinch-sender.png") left center / contain no-repeat;
 }
 .st-key-grinch-messages [data-testid="stChatMessageContent"] p {
   font-size: inherit;

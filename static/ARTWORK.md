@@ -10,7 +10,7 @@ fur frame, and candy-cane border use the original
 reference pixels through CSS background positioning.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
-Questions align right; replies use the approved Grinch sender artwork,
+Questions align right; replies have a small Grinch face beside the answer,
 wide code panels, Copy actions, and Try again on the latest actual reply.
 The initial example is presentation only and is never sent to OpenAI or
 saved in the user's conversation. The first submitted message clears it.
@@ -24,9 +24,8 @@ artwork: a burgundy wax seal, lime upward arrow, and snowy cap on transparent
 alpha. It decorates the native accessible submit button and retains its
 keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
 
-`grinch-sender.png` is the approved transparent single-line artwork: the
-Wild Tufts Grinch icon, cream "Coding" and Swept Fur "Grinch" lettering,
-and the smooth red underline. The generated PNG bytes are preserved.
-It identifies each AI reply at the requested 120-pixel width and keeps the
-accessible name "Coding Grinch". CSS contains the whole artwork at its
-original 2172:724 aspect ratio without clipping the fur, icon, or underline.
+`grinch-avatar.png` is the face-only version of the approved artwork, with
+the black silhouette, lime eyes, and grin on transparent alpha. It appears
+at 40 x 40 pixels in a column to the left of each AI answer. "Coding Grinch"
+remains available to screen readers. The generated PNG bytes are preserved.
+`grinch-sender.png` retains the previous single-line nameplate artwork.
