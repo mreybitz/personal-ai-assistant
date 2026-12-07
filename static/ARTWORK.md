@@ -27,6 +27,6 @@ keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
 `grinch-sender.png` is the approved transparent single-line artwork: the
 Wild Tufts Grinch icon, cream "Coding" and Swept Fur "Grinch" lettering,
 and the smooth red underline. The generated PNG bytes are preserved.
-It identifies each AI reply at the requested 60-pixel width and keeps the
+It identifies each AI reply at the requested 120-pixel width and keeps the
 accessible name "Coding Grinch". CSS contains the whole artwork at its
 original 2172:724 aspect ratio without clipping the fur, icon, or underline.
