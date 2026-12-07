@@ -11,7 +11,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from code_attachments import CODE_FILE_TYPES, MAX_CODE_FILE_MB, prepare_code_message
-from grinch_ui import build_scene, render_message, show_example
+from grinch_ui import build_scene, render_message, show_empty_state
 
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
@@ -55,9 +55,9 @@ if "messages" not in st.session_state:
 if "code_attachments" not in st.session_state:
     st.session_state.code_attachments = {}
 
-example = chat.empty()
+empty_state = chat.empty()
 if not st.session_state.messages:
-    show_example(example)
+    show_empty_state(empty_state)
 
 messages_sent = len([m for m in st.session_state.messages if m["role"] == "user"])
 retry_requested = False
@@ -67,6 +67,7 @@ for index, message in enumerate(st.session_state.messages):
             message["role"], message["content"], message_key=f"message-{index}",
             can_retry=(index == len(st.session_state.messages) - 1 and messages_sent < MAX_MESSAGES),
             attachment=st.session_state.code_attachments.get(index),
+            can_download=(index > 0 and index - 1 in st.session_state.code_attachments),
         ) or retry_requested
 
 if messages_sent >= MAX_MESSAGES:
@@ -89,7 +90,7 @@ if submission:
             st.error(str(error))
         st.stop()
 if user_text or retry_requested:
-    example.empty()
+    empty_state.empty()
     previous_reply = None
     if user_text:
         message_index = len(st.session_state.messages)

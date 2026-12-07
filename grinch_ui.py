@@ -3,6 +3,7 @@
 from base64 import b64encode
 from html import escape
 from pathlib import Path
+import re
 
 import streamlit as st
 
@@ -12,7 +13,7 @@ def _stylesheet(asset_versions):
     """Embed local art so previews and hosted apps need no separate asset server."""
     assets = Path(__file__).with_name("static")
     css = (assets / "grinch.css").read_text(encoding="utf-8")
-    for name in ("grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png"):
+    for name in ("grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png", "anti-christmas.png"):
         image = b64encode((assets / name).read_bytes()).decode("ascii")
         mime = "image/png" if name.endswith(".png") else "image/webp"
         css = css.replace(f'app/static/{name}', f'data:{mime};base64,{image}')
@@ -24,7 +25,7 @@ def build_scene(title):
     st.set_page_config(page_title=title, page_icon="🎄", layout="wide")
     assets = Path(__file__).with_name("static")
     versions = tuple((assets / name).stat().st_mtime_ns for name in
-                     ("grinch.css", "grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png"))
+                     ("grinch.css", "grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png", "anti-christmas.png"))
     st.html(f"<style>{_stylesheet(versions)}</style>")
 
     with st.container(key="grinch-scene"):
@@ -44,7 +45,7 @@ def build_scene(title):
     return messages, composer
 
 
-def render_message(role, content, *, message_key, can_retry=False, attachment=None):
+def render_message(role, content, *, message_key, can_retry=False, attachment=None, can_download=False):
     """Render Code Tutor messages with native Markdown and copyable code."""
     retry = False
     with st.chat_message(role):
@@ -62,21 +63,34 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
                 # Clipboard access runs only after the reader clicks Copy.
                 st.html(
                     '<button type="button" class="grinch-copy-answer" '
-                    f'data-copy-text="{escape(content, quote=True)}" aria-label="Copy reply">'
-                    '<span>Copy</span></button>'
+                    f'data-copy-text="{escape(content, quote=True)}" '
+                    'aria-label="Copy reply" title="Copy reply" data-copy-state="idle">'
+                    '<span class="grinch-copy-icon" aria-hidden="true"></span>'
+                    '<span class="grinch-copied-icon" aria-hidden="true"></span>'
+                    '<span class="grinch-copy-error-icon" aria-hidden="true"></span>'
+                    '<span class="grinch-sr-only" aria-live="polite">Copy reply</span></button>'
                     '''<script>
                     (() => {
                       document.querySelectorAll('.grinch-copy-answer:not([data-copy-bound])').forEach(button => {
                         button.dataset.copyBound = 'true';
                         button.addEventListener('click', async () => {
-                          const label = button.querySelector('span');
+                          const label = button.querySelector('.grinch-sr-only');
                           try {
                             await navigator.clipboard.writeText(button.dataset.copyText);
+                            button.dataset.copyState = 'copied';
                             label.textContent = 'Copied';
                           } catch {
+                            button.dataset.copyState = 'error';
                             label.textContent = 'Copy failed';
                           }
-                          setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+                          button.setAttribute('aria-label', label.textContent);
+                          button.title = label.textContent;
+                          setTimeout(() => {
+                            button.dataset.copyState = 'idle';
+                            label.textContent = 'Copy reply';
+                            button.setAttribute('aria-label', 'Copy reply');
+                            button.title = 'Copy reply';
+                          }, 2000);
                         });
                       });
                     })();
@@ -86,22 +100,23 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
                 )
                 if can_retry:
                     retry = st.button("Try again", key=f"retry-{message_key}",
+                                      icon=":material/replay:",
                                       help="Generate another answer to your last question.")
+                # Save the full explanation, including code, without rerunning the model.
+                if can_download or re.search(r"(?im)```|~~~|`[^`\n]+`|^#{1,6}\s+(?:Code and )?Line Explanations\b", content):
+                    st.download_button(
+                        "Download explanation", data=content.encode("utf-8"),
+                        file_name="coding-grinch-explanation.md", mime="text/markdown",
+                        key=f"download-{message_key}", icon=":material/download:",
+                        help="Download explanation and code (.md)", on_click="ignore",
+                    )
     return retry
 
 
-def show_example(placeholder):
-    """Use the live message layout for the example without adding API history."""
-    with placeholder.container():
-        st.html('<span class="grinch-sr-only">Example coding conversation</span>')
-        render_message("user", 'Why does this print "Freezing"?', message_key="example-question")
-        render_message(
-            "assistant",
-            '32 is at or below freezing, so this condition is true.\n\n'
-            '```python\nif temperature <= 32:\n    print("Freezing")\n```\n\n'
-            'Even the Whos can follow that rule.',
-            message_key="example-answer",
-        )
-        render_message("user", "What changes at 33?", message_key="example-follow-up")
-        render_message("assistant", "The condition is false, so the else branch runs.",
-                       message_key="example-follow-up-answer")
+def show_empty_state(placeholder):
+    """Decorate a new chat without adding anything to the conversation history."""
+    placeholder.html(
+        '<div class="grinch-empty-state">'
+        '<div class="grinch-anti-christmas" role="img" '
+        'aria-label="No Christmas: a crossed-out Christmas tree"></div></div>'
+    )

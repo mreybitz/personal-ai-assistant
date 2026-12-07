@@ -11,9 +11,15 @@ reference pixels through CSS background positioning.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
 Questions align right; replies have a small Grinch face beside the answer,
-wide code panels, Copy actions, and Try again on the latest actual reply.
-The initial example is presentation only and is never sent to OpenAI or
-saved in the user's conversation. The first submitted message clears it.
+wide code panels, icon-only Copy actions, and a retry icon on the latest
+actual reply. Button names remain available to screen readers and hover
+labels explain each action. Code explanations also offer a download icon
+that saves the full answer and code as UTF-8 Markdown without calling the AI.
+
+`anti-christmas.png` is a generated transparent storybook emblem: a crooked
+lime tree crossed out in red. It is centered in the empty conversation and
+clears when the first question or code file is submitted. It never enters
+the conversation history or the OpenAI request.
 
 `grinch.css` keeps the original coordinates at a 1024-pixel scene width and
 adapts the chat area for smaller screens. `grinch_ui.py` embeds the artwork

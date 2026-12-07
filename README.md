@@ -9,5 +9,9 @@ file up to 1 MB. Send it with a question, or send the file alone for an
 explanation. UTF-8 and UTF-16 files are supported. Submitted files appear
 in the conversation as expandable code previews.
 
+New chats display an anti-Christmas emblem until the first question is sent.
+Reply icons copy an answer or regenerate the latest answer. Code explanations
+also have a download icon that saves the explanation and code as a Markdown file.
+
 Run the application with `streamlit run streamlit_app.py`.
 Run the attachment checks with `python -m unittest discover -s tests -v`.

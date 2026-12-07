@@ -105,6 +105,21 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   gap: clamp(14px, 2.2cqw, 22px);
 }
 .st-key-grinch-messages > [data-testid="stVerticalBlock"] { gap: clamp(14px, 2.2cqw, 22px); }
+.st-key-grinch-messages:has(.grinch-empty-state) {
+  justify-content: center;
+}
+.grinch-empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.grinch-anti-christmas {
+  width: clamp(180px, 34cqw, 310px);
+  max-width: 85%;
+  aspect-ratio: 1;
+  background: url("app/static/anti-christmas.png") center / contain no-repeat;
+}
 /* Code Tutor: compact questions on the right, broad Grinch replies on the left. */
 .st-key-grinch-messages [data-testid="stChatMessage"] {
   display: block;
@@ -212,8 +227,13 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 }
 .grinch-copy-answer,
 .st-key-grinch-messages [class*="st-key-grinch-actions-"] button {
-  min-height: 30px;
-  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 6px;
   border: 1px solid #859663;
   border-radius: 999px;
   background: #e4e9bb;
@@ -221,15 +241,57 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   font: 600 13px/1.4 Arial, sans-serif;
   cursor: pointer;
 }
+.grinch-copy-answer :is(.grinch-copy-icon, .grinch-copied-icon, .grinch-copy-error-icon) {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+.grinch-copy-answer .grinch-copy-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='13' rx='2'/%3E%3Cpath d='M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3'/%3E%3C/svg%3E");
+}
+.grinch-copy-answer .grinch-copied-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E");
+}
+.grinch-copy-answer .grinch-copy-error-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v9m0 4v1'/%3E%3C/svg%3E");
+}
+.grinch-copy-answer .grinch-copied-icon,
+.grinch-copy-answer .grinch-copy-error-icon,
+.grinch-copy-answer[data-copy-state="copied"] .grinch-copy-icon,
+.grinch-copy-answer[data-copy-state="error"] .grinch-copy-icon {
+  display: none;
+}
+.grinch-copy-answer[data-copy-state="copied"] .grinch-copied-icon,
+.grinch-copy-answer[data-copy-state="error"] .grinch-copy-error-icon {
+  display: block;
+}
+/* Keep native button labels accessible while displaying only their icons. */
+.st-key-grinch-messages [class*="st-key-grinch-actions-"] button [data-testid="stMarkdownContainer"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .grinch-copy-answer:hover,
 .st-key-grinch-messages [class*="st-key-grinch-actions-"] button:hover {
   border-color: #536d30;
   background: #d9e6a4;
   color: #1b2912;
 }
-.grinch-copy-answer:focus-visible {
+.grinch-copy-answer:focus-visible,
+.st-key-grinch-messages [class*="st-key-grinch-actions-"] button:focus-visible {
   outline: 2px solid #587a2c;
   outline-offset: 2px;
+}
+[data-testid="stTooltipContent"],
+[data-testid="stTooltipContent"] [data-testid="stMarkdownContainer"] {
+  color: #f7f7ef;
 }
 .st-key-grinch-messages [data-testid="stAlert"] { margin: 1cqw; }
 
