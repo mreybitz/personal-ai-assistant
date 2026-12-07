@@ -1,0 +1,381 @@
+/* Native-resolution coordinates follow the supplied 1024 x 1536 reference.
+   The original PNG supplies every exterior illustration. The cleaned plate
+   replaces only the parchment interior beneath real, selectable messages. */
+:root {
+  --grinch-ink: #10110e;
+  --grinch-code: #172229;
+}
+
+[data-testid="stApp"] { background: #002b36; }
+[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer {
+  display: none;
+}
+[data-testid="stMainBlockContainer"] {
+  max-width: 1024px;
+  padding: 0;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+  gap: 0;
+}
+.st-key-grinch-scene {
+  position: relative;
+  gap: 0;
+  font-family: Arial, sans-serif;
+}
+.st-key-grinch-scene > [data-testid="stVerticalBlock"] { gap: 0; }
+.st-key-grinch-scene [data-testid="stHtml"] { margin: 0; }
+.grinch-masthead, .st-key-grinch-board, .st-key-grinch-composer, .grinch-snowbank,
+.grinch-avatar, .grinch-python-icon,
+.st-key-grinch-messages [data-testid="stChatMessageAvatarUser"],
+.st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] {
+  background-image: url("app/static/grinch-reference.webp");
+  background-repeat: no-repeat;
+}
+.grinch-masthead, .st-key-grinch-board, .st-key-grinch-composer, .grinch-snowbank {
+  width: 100%;
+}
+.grinch-masthead {
+  height: 30.2734375cqw; /* y 0..310 */
+  background-size: 100% 495.483871%;
+  background-position: center top;
+}
+.st-key-grinch-board.stVerticalBlock {
+  position: relative;
+  height: 85.9375cqw !important; /* y 310..1190 */
+  flex: none;
+  min-height: 0;
+  background-size: 100% 174.545455%;
+  background-position: center 47.256098%;
+  isolation: isolate;
+}
+.st-key-grinch-board > [data-testid="stLayoutWrapper"] { position: static; }
+.st-key-grinch-board::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 10.83984375%;
+  top: 11.02272727%;
+  width: 77.1484375%;
+  height: 79.54545455%;
+  background-image: url("app/static/grinch-clean.webp");
+  background-size: 129.6202532% 219.4285714%;
+  background-position: 47.43589744% 48.68421053%;
+  /* Feather the parchment join without touching any illustrated border. */
+  mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+              linear-gradient(to bottom, transparent, #000 1.5%, #000 98.5%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.st-key-grinch-messages.stVerticalBlock {
+  position: absolute;
+  top: 11.93181818%; /* global y 415 */
+  left: 10.7421875%; /* x 110 */
+  width: 78.125%;
+  height: 79.54545455% !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #7e9628 transparent;
+  color: var(--grinch-ink);
+  gap: 2cqw;
+}
+.st-key-grinch-messages > [data-testid="stVerticalBlock"] { gap: 2cqw; }
+.grinch-example { position: relative; height: 67.87109375cqw; }
+.grinch-avatar {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+.grinch-avatar-user {
+  left: 2.1484375cqw;
+  top: 1.5625cqw;
+  width: 9.1796875cqw;
+  height: 14.6484375cqw;
+  background-size: 1089.361702% 1024%;
+  background-position: 14.193548% 31.024531%;
+}
+.grinch-example-question {
+  position: absolute;
+  left: 14.0625cqw;
+  top: 1.26953125cqw;
+  width: 62.01171875cqw;
+  min-height: 21.484375cqw;
+  box-sizing: border-box;
+  padding: 1.07421875cqw 2.44140625cqw 1.46484375cqw;
+  border-radius: 2.44140625cqw;
+  background: linear-gradient(115deg, #1d282e, #101b21);
+  color: #f7f7f5;
+}
+.grinch-example-question p {
+  margin: 0 0 1.66015625cqw;
+  font-size: 2.44140625cqw;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.grinch-example pre {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  color: #f7f7f5;
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 2.24609375cqw;
+  line-height: 1.28;
+  white-space: pre;
+}
+.grinch-example pre code {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+.grinch-example-question pre { margin-left: 1.953125cqw; }
+.tok-number, .tok-function { color: #ffe600; }
+.tok-keyword { color: #efa1fa; }
+.tok-string { color: #dcf600; }
+.grinch-avatar-assistant {
+  left: 1.26953125cqw;
+  top: 27.34375cqw;
+  width: 12.59765625cqw;
+  height: 14.16015625cqw;
+  background-size: 793.79845% 1059.310345%;
+  background-position: 13.96648% 49.964055%;
+}
+.grinch-example-answer {
+  position: absolute;
+  left: 15.33203125cqw;
+  top: 30.46875cqw;
+  width: 61cqw;
+}
+.grinch-example-answer p {
+  font-size: 2.24609375cqw;
+  line-height: 1.42;
+  font-weight: 500;
+  margin: 0;
+}
+.grinch-example-answer code {
+  color: #13120e;
+  background: #e7ddca;
+  border-radius: .7cqw;
+  padding: .05cqw .8cqw;
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: .91em;
+}
+.grinch-example-editor {
+  position: absolute;
+  left: 6.640625cqw;
+  top: 42.87109375cqw;
+  width: 63.96484375cqw;
+  height: 21.484375cqw;
+  overflow: hidden;
+  border-radius: 1.953125cqw;
+  background: linear-gradient(115deg, #1d282e, #101b21);
+  color: #f7f7f5;
+}
+.grinch-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 1.7578125cqw;
+  height: 4.39453125cqw;
+  padding-left: 2.734375cqw;
+  border-bottom: 1px solid #687177;
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 2.05078125cqw;
+}
+.grinch-python-icon {
+  display: inline-block;
+  width: 4cqw;
+  height: 4cqw;
+  background-repeat: no-repeat;
+  background-size: 2497.560976% 3746.341463%;
+  background-position: 20.854527% 57.257525%;
+}
+.grinch-editor-code { display: flex; padding-top: .78125cqw; }
+.grinch-line-numbers {
+  box-sizing: border-box;
+  flex: 0 0 6.8359375cqw;
+  text-align: center;
+  border-right: 1px solid #424e53;
+  font-family: Consolas, monospace;
+  font-size: 2.24609375cqw;
+  line-height: 1.28;
+  color: #b2b4b4;
+}
+.grinch-editor-code pre { padding-left: 2.34375cqw; }
+
+/* Real Streamlit messages use the same palette and artwork as the example. */
+.st-key-grinch-messages [data-testid="stChatMessage"] {
+  display: grid;
+  grid-template-columns: 10cqw minmax(0, 1fr);
+  align-items: start;
+  gap: 1.8cqw;
+  padding: 1cqw .5cqw;
+  background: transparent;
+  border-radius: 0;
+}
+.st-key-grinch-messages [data-testid="stChatMessageAvatarUser"],
+.st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] {
+  background-repeat: no-repeat;
+  border: 0;
+  border-radius: 0;
+  width: 9cqw;
+  height: 14cqw;
+}
+.st-key-grinch-messages [data-testid="stChatMessageAvatarUser"] {
+  background-size: 1089.361702% 1024%;
+  background-position: 14.193548% 31.024531%;
+}
+.st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] {
+  width: 10cqw;
+  height: 11.25cqw;
+  background-size: 793.79845% 1059.310345%;
+  background-position: 13.96648% 49.964055%;
+}
+.st-key-grinch-messages [data-testid^="stChatMessageAvatar"] > * { visibility: hidden; }
+.st-key-grinch-messages [data-testid="stChatMessageContent"] {
+  min-width: 0;
+  color: #13120e;
+  font-size: clamp(16px, 2.24609375cqw, 23px);
+}
+.st-key-grinch-messages [data-testid="stChatMessageContent"] p {
+  font-size: inherit;
+  line-height: 1.45;
+}
+.st-key-grinch-messages [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+  padding: 1.5cqw 2cqw;
+  border-radius: 2cqw;
+  color: #f7f7f5;
+  background: linear-gradient(115deg, #1d282e, #101b21);
+}
+.st-key-grinch-messages [data-testid="stMarkdownContainer"] :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-size: 1.1em;
+  padding-top: .5em;
+}
+.st-key-grinch-messages [data-testid="stCode"] {
+  border-radius: 1.5cqw;
+  overflow: hidden;
+}
+.st-key-grinch-messages [data-testid="stCode"] pre {
+  background: #172229;
+  color: #f7f7f5;
+  font-size: clamp(13px, 1.8cqw, 19px);
+}
+.st-key-grinch-messages [data-testid="stAlert"] { margin: 1cqw; }
+
+.st-key-grinch-composer.stVerticalBlock {
+  position: relative;
+  height: 9.765625cqw !important; /* y 1190..1290 */
+  flex: none;
+  min-height: 0;
+  background-size: 100% 1536%;
+  background-position: center 82.869081%;
+}
+.st-key-grinch-composer > [data-testid="stElementContainer"] { position: static; }
+.st-key-grinch-composer [data-testid="stChatInput"] {
+  position: absolute;
+  top: .87890625cqw;
+  left: 11.1328125cqw;
+  width: 77.34375cqw;
+  height: 7.2265625cqw;
+  min-height: 0;
+  border: 0;
+  border-radius: 2.7cqw;
+  background: linear-gradient(115deg, #1d282e, #101b21);
+  box-shadow: none;
+}
+.st-key-grinch-composer [data-testid="stChatInput"]:focus-within {
+  box-shadow: inset 0 0 0 2px #d4ed22;
+}
+.st-key-grinch-composer [data-testid="stChatInput"] div {
+  background: transparent;
+  border: 0;
+}
+.st-key-grinch-composer [data-testid="stChatInput"] > div {
+  height: 100%;
+  padding: 0;
+  align-items: center;
+}
+.st-key-grinch-composer textarea {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  caret-color: #d4ed22;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: clamp(16px, 2.9296875cqw, 30px);
+  line-height: 1.3;
+  padding: 1.2cqw 1.85546875cqw;
+  max-height: 7cqw;
+}
+.st-key-grinch-composer textarea::placeholder {
+  color: #f8f8f8;
+  -webkit-text-fill-color: #f8f8f8;
+  opacity: 1;
+  font-style: italic;
+  font-weight: 600;
+}
+.st-key-grinch-composer [data-testid="stChatInputSubmitButton"] {
+  align-self: center;
+  width: 4.8828125cqw;
+  height: 4.4921875cqw;
+  min-width: 0;
+  margin: 0 2.734375cqw 0 0;
+  padding: 0;
+  border-radius: 1.1cqw;
+  background: #d8f32a;
+  color: #0c1004;
+  opacity: 1;
+}
+.st-key-grinch-composer [data-testid="stChatInputSubmitButton"] svg {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  fill: currentColor;
+}
+.st-key-grinch-composer [data-testid="stChatInputSubmitButton"]:hover {
+  background: #e8ff54;
+}
+.st-key-grinch-composer [data-testid="stChatInputSubmitButton"]:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.grinch-snowbank {
+  height: 24.0234375cqw; /* y 1290..1536 */
+  background-size: 100% 624.390244%;
+  background-position: center bottom;
+}
+.grinch-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keep actual messages readable on a phone while preserving the frame artwork. */
+@media (max-width: 600px) {
+  .st-key-grinch-board.stVerticalBlock { height: max(85.9375cqw, 660px) !important; }
+  .st-key-grinch-messages { left: 11%; width: 77%; }
+  .grinch-example { height: 100%; min-height: 500px; }
+  .grinch-example-question { left: 13cqw; top: 1cqw; width: 61cqw; padding: 12px; }
+  .grinch-example-question p { font-size: 15px; white-space: normal; margin-bottom: 12px; }
+  .grinch-example pre { font-size: clamp(10px, 2.6cqw, 15px); }
+  .grinch-example-question pre { margin-left: 0; }
+  .grinch-avatar-assistant { top: 190px; }
+  .grinch-example-answer { left: 14cqw; top: 190px; width: 60cqw; }
+  .grinch-example-answer p { font-size: 15px; }
+  .grinch-desktop-break { display: none; }
+  .grinch-example-editor { left: 2cqw; top: 330px; width: 72cqw; height: 135px; border-radius: 12px; }
+  .grinch-editor-title { height: 30px; font-size: 12px; }
+  .grinch-editor-code { padding-top: 8px; }
+  .grinch-line-numbers { font-size: clamp(10px, 2.6cqw, 15px); }
+  .st-key-grinch-composer.stVerticalBlock { height: 80px !important; }
+  .st-key-grinch-composer [data-testid="stChatInput"] { top: 8px; height: 58px; border-radius: 18px; }
+  .st-key-grinch-composer textarea { padding: 14px 12px; max-height: 56px; }
+  .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] { width: 32px; height: 32px; border-radius: 7px; }
+  .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] svg { width: 24px; height: 24px; }
+}

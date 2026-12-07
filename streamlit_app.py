@@ -10,6 +10,8 @@ import openai
 import streamlit as st
 from dotenv import load_dotenv
 
+from grinch_ui import build_scene, show_example
+
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
 TITLE = "Coding Grinch"
@@ -42,7 +44,7 @@ client = openai.OpenAI(
     api_key=os.environ["OPENAI_API_KEY"],
 )
 
-st.title(TITLE)
+chat, composer = build_scene(TITLE)
 
 # ---------- Part 2: this chat's history ----------
 # The model remembers nothing between calls, so the app keeps the whole
@@ -50,19 +52,28 @@ st.title(TITLE)
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+example = chat.empty()
+if not st.session_state.messages:
+    show_example(example)
+
 for message in st.session_state.messages:
-    st.chat_message(message["role"]).write(message["content"])
+    with chat:
+        st.chat_message(message["role"]).write(message["content"])
 
 messages_sent = len([m for m in st.session_state.messages if m["role"] == "user"])
 if messages_sent >= MAX_MESSAGES:
-    st.info("You've reached the message limit for this chat. Thanks for trying it out!")
+    with chat:
+        st.info("You've reached the message limit for this chat. Thanks for trying it out!")
     st.stop()
 
 # ---------- Part 3: the call ----------
-user_text = st.chat_input("Say something")
+with composer:
+    user_text = st.chat_input("Go away...")
 if user_text:
+    example.empty()
     st.session_state.messages.append({"role": "user", "content": user_text})
-    st.chat_message("user").write(user_text)
+    with chat:
+        st.chat_message("user").write(user_text)
 
     try:
         response = client.chat.completions.create(
@@ -73,9 +84,11 @@ if user_text:
         )
     except openai.APIError as error:
         st.session_state.messages.pop()  # forget the message that didn't get a reply
-        st.error(f"Couldn't get a reply from the model: {error}")
+        with chat:
+            st.error(f"Couldn't get a reply from the model: {error}")
         st.stop()
 
     reply = response.choices[0].message.content or "(The model sent back an empty reply.)"
     st.session_state.messages.append({"role": "assistant", "content": reply})
-    st.chat_message("assistant").write(reply)
+    with chat:
+        st.chat_message("assistant").write(reply)
