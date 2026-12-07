@@ -48,7 +48,7 @@ def render_message(role, content, *, message_key, can_retry=False):
     retry = False
     with st.chat_message(role):
         if role == "assistant":
-            st.html('<div class="grinch-sender">Coding Grinch</div>')
+            st.html('<div class="grinch-sender"><span>Coding</span> <span>Grinch</span></div>')
         st.write(content)
         if role == "assistant":
             with st.container(horizontal=True, gap="small", key=f"grinch-actions-{message_key}"):
