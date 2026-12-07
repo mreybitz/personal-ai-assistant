@@ -325,6 +325,15 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   background-size: 100% 1536%;
   background-position: center 82.869081%;
 }
+.st-key-grinch-composer::before {
+  /* Remove the green curl only outside the left edge of the candy-cane bar. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("app/static/grinch-scenery.png") center 82.869081% / 100% 1536% no-repeat;
+  clip-path: polygon(0 0, 8.3% 0, 8.3% 100%, 0 100%);
+  pointer-events: none;
+}
 .st-key-grinch-composer > [data-testid="stElementContainer"] { position: static; }
 .st-key-grinch-composer [data-testid="stChatInput"] {
   position: absolute;
@@ -488,7 +497,9 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   position: absolute;
   inset: 0;
   background: url("app/static/grinch-scenery.png") center bottom / 100% 624.390244% no-repeat;
-  mask-image: linear-gradient(to bottom, transparent, #000 8%);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%),
+              linear-gradient(to right, #000 12%, transparent 18%);
+  mask-composite: add;
   pointer-events: none;
 }
 .grinch-sr-only {
