@@ -10,6 +10,7 @@ import openai
 import streamlit as st
 from dotenv import load_dotenv
 
+from code_attachments import CODE_FILE_TYPES, MAX_CODE_FILE_MB, prepare_code_message
 from grinch_ui import build_scene, render_message, show_example
 
 # ---------- Part 1: the personality ----------
@@ -51,6 +52,8 @@ chat, composer = build_scene(TITLE)
 # conversation here and sends all of it every time.
 if "messages" not in st.session_state:
     st.session_state.messages = []
+if "code_attachments" not in st.session_state:
+    st.session_state.code_attachments = {}
 
 example = chat.empty()
 if not st.session_state.messages:
@@ -63,6 +66,7 @@ for index, message in enumerate(st.session_state.messages):
         retry_requested = render_message(
             message["role"], message["content"], message_key=f"message-{index}",
             can_retry=(index == len(st.session_state.messages) - 1 and messages_sent < MAX_MESSAGES),
+            attachment=st.session_state.code_attachments.get(index),
         ) or retry_requested
 
 if messages_sent >= MAX_MESSAGES:
@@ -72,14 +76,28 @@ if messages_sent >= MAX_MESSAGES:
 
 # ---------- Part 3: the call ----------
 with composer:
-    user_text = st.chat_input("Go away...")
+    submission = st.chat_input(
+        "Go away...", accept_file=True, file_type=CODE_FILE_TYPES,
+        max_upload_size=MAX_CODE_FILE_MB,
+    )
+user_text, attachment = None, None
+if submission:
+    try:
+        user_text, attachment = prepare_code_message(submission)
+    except ValueError as error:
+        with chat:
+            st.error(str(error))
+        st.stop()
 if user_text or retry_requested:
     example.empty()
     previous_reply = None
     if user_text:
+        message_index = len(st.session_state.messages)
+        if attachment is not None:
+            st.session_state.code_attachments[message_index] = attachment
         st.session_state.messages.append({"role": "user", "content": user_text})
         with chat:
-            render_message("user", user_text, message_key=f"message-{len(st.session_state.messages) - 1}")
+            render_message("user", user_text, message_key=f"message-{message_index}", attachment=attachment)
     elif retry_requested:
         # Retry the question without duplicating it or losing its old answer.
         previous_reply = st.session_state.messages.pop()
@@ -96,6 +114,7 @@ if user_text or retry_requested:
             st.session_state.messages.append(previous_reply)
         else:
             st.session_state.messages.pop()  # forget the message that didn't get a reply
+            st.session_state.code_attachments.pop(message_index, None)
         with chat:
             st.error(f"Couldn't get a reply from the model: {error}")
         st.stop()

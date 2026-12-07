@@ -45,9 +45,19 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   width: 100%;
 }
 .grinch-masthead {
+  position: relative;
   height: 30.2734375cqw; /* y 0..310 */
   background-size: 100% 495.483871%;
   background-position: center top;
+}
+.grinch-masthead::after {
+  /* Apply only the new title lettering; all other artwork uses the reference. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("app/static/grinch-title-fur.png") center top / 100% 495.483871% no-repeat;
+  clip-path: polygon(48% 17%, 58% 17%, 60% 27%, 75% 17%, 82% 20%, 82% 69%, 47% 73%, 46.7% 45%);
+  pointer-events: none;
 }
 .st-key-grinch-board.stVerticalBlock {
   position: relative;
@@ -118,6 +128,9 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   padding: 0;
   border-radius: 0;
   background: url("app/static/grinch-avatar.png") center / contain no-repeat;
+  /* Enlarge visually by 20px while preserving the 40px layout column. */
+  transform: scale(1.5);
+  transform-origin: center;
 }
 .st-key-grinch-messages [data-testid="stChatMessageAvatarAssistant"] > * {
   visibility: hidden;
@@ -253,14 +266,16 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 .st-key-grinch-composer [data-testid="stChatInput"] > div {
   height: 100%;
   padding: 0;
-  align-items: center;
+  display: block;
 }
 .st-key-grinch-composer [data-testid="stChatInput"] > div > div {
-  height: 100%;
-  gap: 0;
-  justify-content: center;
+  display: contents;
+  height: auto;
 }
 .st-key-grinch-composer textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   color: #fff;
   -webkit-text-fill-color: #fff;
   caret-color: #d4ed22;
@@ -272,7 +287,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   min-height: 0;
   max-height: var(--grinch-input-height);
   padding-block: calc((var(--grinch-input-height) - 1lh) / 2);
-  padding-inline: 1.85546875cqw max(9cqw, 54px);
+  padding-inline: max(6cqw, 40px) max(9cqw, 54px);
   box-sizing: border-box;
 }
 .st-key-grinch-composer textarea::placeholder {
@@ -281,6 +296,66 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   opacity: 1;
   font-style: italic;
   font-weight: 600;
+}
+.st-key-grinch-composer [data-testid="stChatInput"] [data-testid="stChatInputFileUploadButton"] {
+  position: absolute;
+  top: 50%;
+  left: 1.2cqw;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.st-key-grinch-composer [data-testid="stChatInput"] [data-testid="stFileChips"] {
+  position: absolute;
+  top: 50%;
+  right: max(8cqw, 50px);
+  width: clamp(96px, 19cqw, 196px);
+  height: clamp(22px, 3.7cqw, 38px);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.st-key-grinch-composer [data-testid="stChatInput"] [data-testid="stFileChip"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 3px 6px;
+  box-sizing: border-box;
+  border: 1px solid #789254;
+  border-radius: 8px;
+  background: #26383d;
+  color: #f7f7ef;
+  overflow: hidden;
+}
+.st-key-grinch-composer [data-testid="stFileChip"] small:not([data-testid="stFileChipDeleteBtn"]) {
+  display: none;
+}
+.st-key-grinch-composer [data-testid="stFileChip"] :is(p, span) {
+  font-size: 12px;
+  color: #f7f7ef;
+}
+.st-key-grinch-composer [data-testid="stFileChipDeleteBtn"] button {
+  color: #d4ed22;
+  padding: 0;
+}
+.st-key-grinch-composer [data-testid="stChatInput"]:has([data-testid="stFileChip"]) textarea {
+  padding-inline-end: calc(max(8cqw, 50px) + clamp(96px, 19cqw, 196px) + 12px);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.st-key-grinch-composer [data-testid="stChatInputFileUploadButton"] button {
+  width: clamp(24px, 3.5cqw, 36px);
+  height: clamp(24px, 3.5cqw, 36px);
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #26383d;
+  color: #e7efbf;
+}
+.st-key-grinch-composer [data-testid="stChatInputFileUploadButton"] button:hover {
+  color: #d4ed22;
 }
 .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] {
   position: absolute;

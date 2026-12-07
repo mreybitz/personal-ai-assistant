@@ -12,7 +12,7 @@ def _stylesheet(asset_versions):
     """Embed local art so previews and hosted apps need no separate asset server."""
     assets = Path(__file__).with_name("static")
     css = (assets / "grinch.css").read_text(encoding="utf-8")
-    for name in ("grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png"):
+    for name in ("grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png"):
         image = b64encode((assets / name).read_bytes()).decode("ascii")
         mime = "image/png" if name.endswith(".png") else "image/webp"
         css = css.replace(f'app/static/{name}', f'data:{mime};base64,{image}')
@@ -24,7 +24,7 @@ def build_scene(title):
     st.set_page_config(page_title=title, page_icon="🎄", layout="wide")
     assets = Path(__file__).with_name("static")
     versions = tuple((assets / name).stat().st_mtime_ns for name in
-                     ("grinch.css", "grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png"))
+                     ("grinch.css", "grinch-reference.webp", "grinch-clean.webp", "crumpit-send.webp", "grinch-avatar.png", "grinch-title-fur.png"))
     st.html(f"<style>{_stylesheet(versions)}</style>")
 
     with st.container(key="grinch-scene"):
@@ -44,13 +44,18 @@ def build_scene(title):
     return messages, composer
 
 
-def render_message(role, content, *, message_key, can_retry=False):
+def render_message(role, content, *, message_key, can_retry=False, attachment=None):
     """Render Code Tutor messages with native Markdown and copyable code."""
     retry = False
     with st.chat_message(role):
         if role == "assistant":
             st.html('<span class="grinch-sr-only">Coding Grinch</span>')
-        st.write(content)
+        if role == "user" and attachment is not None:
+            st.write(attachment["question"])
+            with st.expander(f'📎 {attachment["name"]}', expanded=False):
+                st.code(attachment["code"], language=attachment["language"])
+        else:
+            st.write(content)
         if role == "assistant":
             with st.container(horizontal=True, gap="small", key=f"grinch-actions-{message_key}"):
                 # Escape reply text into data, never into executable JavaScript.
