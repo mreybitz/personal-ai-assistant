@@ -57,6 +57,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   inset: 0;
   background: url("app/static/grinch-scenery.png") center top / 100% 495.483871% no-repeat;
   clip-path: polygon(88% 48%, 100% 48%, 100% 100%, 83% 100%, 83% 88%, 85% 82%, 85% 70%, 87% 58%);
+  mask-image: linear-gradient(to right, transparent 83%, #000 85%);
   pointer-events: none;
 }
 .grinch-masthead::after {
@@ -331,7 +332,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   position: absolute;
   inset: 0;
   background: url("app/static/grinch-scenery.png") center 82.869081% / 100% 1536% no-repeat;
-  clip-path: polygon(0 0, 8.3% 0, 8.3% 100%, 0 100%);
+  clip-path: polygon(0 0, 8.8% 0, 8.8% 100%, 0 100%);
   pointer-events: none;
 }
 .st-key-grinch-composer > [data-testid="stElementContainer"] { position: static; }
