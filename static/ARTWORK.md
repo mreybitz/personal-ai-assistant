@@ -45,6 +45,10 @@ word "Grinch"; the rest of the page continues to use the reference artwork.
 The question bar uses Streamlit's native code-file attachment control.
 Its selected-file preview stays inside the bar without changing the
 illustrated page dimensions or the chat-only scrolling behavior.
+The preview uses dark filename text on a light parchment-green chip, with
+the full filename available on hover. The text field has its own bounded
+viewport beside the chip, so long questions cannot run behind attachments
+or the send button.
 
 `grinch-scenery.png` is an edited 1024 x 1536 plate with Grinch footprints,
 broken ornaments and abandoned presents in the foreground snow, festive
