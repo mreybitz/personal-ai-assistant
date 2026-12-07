@@ -6,11 +6,11 @@ compared with the original and are identical.
 
 `grinch-clean.webp` contains the cleaned parchment and input interiors. CSS
 uses only a small parchment region from this plate. The masthead, scenery,
-fur frame, candy-cane border, and Grinch silhouette use the original
+fur frame, and candy-cane border use the original
 reference pixels through CSS background positioning.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
-Questions align right; replies have a small Grinch avatar, sender label,
+Questions align right; replies use the approved Grinch sender artwork,
 wide code panels, Copy actions, and Try again on the latest actual reply.
 The initial example is presentation only and is never sent to OpenAI or
 saved in the user's conversation. The first submitted message clears it.
@@ -23,3 +23,9 @@ to keep the interface portable without external asset requests.
 artwork: a burgundy wax seal, lime upward arrow, and snowy cap on transparent
 alpha. It decorates the native accessible submit button and retains its
 keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
+
+`grinch-sender.png` is the exact approved transparent composite: Swept Fur
+lettering, the Wild Tufts Grinch icon, and the Snowy Fur red underline.
+Its original PNG bytes are preserved. It identifies each AI reply and keeps
+the accessible name "Coding Grinch". CSS contains the whole artwork at its
+original aspect ratio without clipping the fur, icon, or underline.
