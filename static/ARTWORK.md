@@ -6,8 +6,9 @@ compared with the original and are identical.
 
 `grinch-clean.webp` contains the cleaned parchment and input interiors. CSS
 uses only a small parchment region from this plate. The masthead outside
-the word "Grinch", scenery, fur frame, and candy-cane border use the original
-reference pixels through CSS background positioning.
+the word "Grinch", fur frame, and candy-cane border use the original
+reference pixels through CSS background positioning. Scenery overlays are
+restricted to the mountain village, outer houses, and snow below the input.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
 Questions align right; replies have a small Grinch face beside the answer,
@@ -44,3 +45,9 @@ word "Grinch"; the rest of the page continues to use the reference artwork.
 The question bar uses Streamlit's native code-file attachment control.
 Its selected-file preview stays inside the bar without changing the
 illustrated page dimensions or the chat-only scrolling behavior.
+
+`grinch-scenery.png` is an edited 1024 x 1536 plate with Grinch footprints,
+broken ornaments and abandoned presents in the foreground snow, festive
+lights and garlands on the side houses, and an empty snowy mountaintop.
+CSS uses only these scenery regions. The composer retains its original
+reference background, borders, dimensions, controls, and positioning.

@@ -50,6 +50,15 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   background-size: 100% 495.483871%;
   background-position: center top;
 }
+.grinch-masthead::before {
+  /* Remove the tiny mountaintop village without replacing the title or sky. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("app/static/grinch-scenery.png") center top / 100% 495.483871% no-repeat;
+  clip-path: polygon(88% 48%, 100% 48%, 100% 100%, 83% 100%, 83% 88%, 85% 82%, 85% 70%, 87% 58%);
+  pointer-events: none;
+}
 .grinch-masthead::after {
   /* Apply only the new title lettering; all other artwork uses the reference. */
   content: "";
@@ -83,6 +92,18 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   /* Feather the parchment join without touching any illustrated border. */
   mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
               linear-gradient(to bottom, transparent, #000 1.5%, #000 98.5%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.st-key-grinch-board::after {
+  /* Festive houses appear only at the outer edges, clear of the chat frame. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("app/static/grinch-scenery.png") center 47.256098% / 100% 174.545455% no-repeat;
+  mask-image: linear-gradient(to right, #000 5.8%, transparent 7.5%, transparent 92.5%, #000 94%),
+              linear-gradient(to bottom, transparent 33%, #000 40%, #000 84%, transparent 92%);
   mask-composite: intersect;
   pointer-events: none;
 }
@@ -456,9 +477,19 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   outline-offset: 3px;
 }
 .grinch-snowbank {
+  position: relative;
   height: 24.0234375cqw; /* y 1290..1536 */
   background-size: 100% 624.390244%;
   background-position: center bottom;
+}
+.grinch-snowbank::before {
+  /* Keep the original composer above this separate strip of illustrated snow. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("app/static/grinch-scenery.png") center bottom / 100% 624.390244% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 8%);
+  pointer-events: none;
 }
 .grinch-sr-only {
   position: absolute;
