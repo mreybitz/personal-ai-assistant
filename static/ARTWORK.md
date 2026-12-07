@@ -24,8 +24,9 @@ artwork: a burgundy wax seal, lime upward arrow, and snowy cap on transparent
 alpha. It decorates the native accessible submit button and retains its
 keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
 
-`grinch-sender.png` is the exact approved transparent composite: Swept Fur
-lettering, the Wild Tufts Grinch icon, and the Snowy Fur red underline.
-Its original PNG bytes are preserved. It identifies each AI reply and keeps
-the accessible name "Coding Grinch". CSS contains the whole artwork at its
-original aspect ratio without clipping the fur, icon, or underline.
+`grinch-sender.png` is the approved transparent single-line artwork: the
+Wild Tufts Grinch icon, cream "Coding" and Swept Fur "Grinch" lettering,
+and the smooth red underline. The generated PNG bytes are preserved.
+It identifies each AI reply at the requested 60-pixel width and keeps the
+accessible name "Coding Grinch". CSS contains the whole artwork at its
+original 2172:724 aspect ratio without clipping the fur, icon, or underline.

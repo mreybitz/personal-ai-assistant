@@ -120,9 +120,9 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 }
 .st-key-grinch-messages .grinch-sender {
   /* The approved icon and wordmark stay together, including every fur tip. */
-  width: 40px;
+  width: 60px;
   max-width: 100%;
-  aspect-ratio: 1512 / 1040;
+  aspect-ratio: 2172 / 724;
   background: url("app/static/grinch-sender.png") left center / contain no-repeat;
 }
 .st-key-grinch-messages [data-testid="stChatMessageContent"] p {
