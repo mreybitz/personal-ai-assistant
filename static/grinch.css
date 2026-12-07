@@ -266,6 +266,7 @@
 .st-key-grinch-messages [data-testid="stAlert"] { margin: 1cqw; }
 
 .st-key-grinch-composer.stVerticalBlock {
+  --grinch-input-height: 7.2265625cqw;
   position: relative;
   height: 9.765625cqw !important; /* y 1190..1290 */
   flex: none;
@@ -279,7 +280,7 @@
   top: .87890625cqw;
   left: 11.1328125cqw;
   width: 77.34375cqw;
-  height: 7.2265625cqw;
+  height: var(--grinch-input-height);
   min-height: 0;
   border: 0;
   border-radius: 2.7cqw;
@@ -290,6 +291,7 @@
   box-shadow: inset 0 0 0 2px #d4ed22;
 }
 .st-key-grinch-composer [data-testid="stChatInput"] div {
+  position: static;
   background: transparent;
   border: 0;
 }
@@ -298,6 +300,11 @@
   padding: 0;
   align-items: center;
 }
+.st-key-grinch-composer [data-testid="stChatInput"] > div > div {
+  height: 100%;
+  gap: 0;
+  justify-content: center;
+}
 .st-key-grinch-composer textarea {
   color: #fff;
   -webkit-text-fill-color: #fff;
@@ -305,8 +312,13 @@
   font-family: "Trebuchet MS", Arial, sans-serif;
   font-size: clamp(16px, 2.9296875cqw, 30px);
   line-height: 1.3;
-  padding: 1.2cqw 1.85546875cqw;
-  max-height: 7cqw;
+  /* Keep the text line centered even when Streamlit changes its inner rows. */
+  height: var(--grinch-input-height) !important;
+  min-height: 0;
+  max-height: var(--grinch-input-height);
+  padding-block: calc((var(--grinch-input-height) - 1lh) / 2);
+  padding-inline: 1.85546875cqw max(9cqw, 54px);
+  box-sizing: border-box;
 }
 .st-key-grinch-composer textarea::placeholder {
   color: #f8f8f8;
@@ -316,11 +328,15 @@
   font-weight: 600;
 }
 .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] {
+  position: absolute;
+  top: 50%;
+  right: 2.734375cqw;
+  transform: translateY(-50%);
   align-self: center;
   width: 4.8828125cqw;
   height: 4.4921875cqw;
   min-width: 0;
-  margin: 0 2.734375cqw 0 0;
+  margin: 0;
   padding: 0;
   border-radius: 1.1cqw;
   background: #d8f32a;
@@ -373,9 +389,9 @@
   .grinch-editor-title { height: 30px; font-size: 12px; }
   .grinch-editor-code { padding-top: 8px; }
   .grinch-line-numbers { font-size: clamp(10px, 2.6cqw, 15px); }
-  .st-key-grinch-composer.stVerticalBlock { height: 80px !important; }
-  .st-key-grinch-composer [data-testid="stChatInput"] { top: 8px; height: 58px; border-radius: 18px; }
-  .st-key-grinch-composer textarea { padding: 14px 12px; max-height: 56px; }
+  .st-key-grinch-composer.stVerticalBlock { height: 80px !important; --grinch-input-height: 58px; }
+  .st-key-grinch-composer [data-testid="stChatInput"] { top: 8px; border-radius: 18px; }
+  .st-key-grinch-composer textarea { padding-inline-start: 12px; }
   .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] { width: 32px; height: 32px; border-radius: 7px; }
   .st-key-grinch-composer [data-testid="stChatInputSubmitButton"] svg { width: 24px; height: 24px; }
 }
