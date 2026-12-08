@@ -32,6 +32,9 @@ background plate so it disappears without leaving a second baked-in emblem.
 `grinch.css` keeps the original coordinates at a 1024-pixel scene width and
 adapts the chat area for smaller screens. `grinch_ui.py` embeds only the
 active artwork to keep the interface portable without external asset requests.
+It discovers local image and mask URLs from the current CSS on each run.
+The cache follows CSS content plus each asset's name, modification time and
+size, so newly deployed artwork cannot be omitted by an older filename list.
 
 `crumpit-send.webp` is the generated Mount Crumpit Dispatch send-button
 artwork: a burgundy wax seal, lime upward arrow, and snowy cap on transparent

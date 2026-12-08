@@ -2,38 +2,47 @@
 
 from base64 import b64encode
 from html import escape
+from mimetypes import guess_type
 from pathlib import Path
 import re
 
 import streamlit as st
 
 
-_ARTWORK_FILES = (
-    "grinch-scene.png", "crumpit-send.webp", "grinch-avatar.png",
-    "grinch-avatar-badge.png", "anti-christmas.png",
-    "grinch-reference.webp", "grinch-peak-mask.svg",
-)
+_ASSET_URL = re.compile(r"app/static/([A-Za-z0-9_.-]+)")
+_MIME_TYPES = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
+
+
+def _artwork_versions(css):
+    """Discover current CSS assets, including files added while the app is running."""
+    assets = Path(__file__).with_name("static")
+    versions = []
+    for name in dict.fromkeys(_ASSET_URL.findall(css)):
+        info = (assets / name).stat()
+        versions.append((name, info.st_mtime_ns, info.st_size))
+    return tuple(versions)
 
 
 @st.cache_data(show_spinner=False)
-def _stylesheet(asset_versions):
+def _stylesheet(css, asset_versions):
     """Embed local art so previews and hosted apps need no separate asset server."""
     assets = Path(__file__).with_name("static")
-    css = (assets / "grinch.css").read_text(encoding="utf-8")
-    for name in _ARTWORK_FILES:
+
+    def embed(match):
+        name = match.group(1)
         image = b64encode((assets / name).read_bytes()).decode("ascii")
-        mime = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}[Path(name).suffix]
-        css = css.replace(f'app/static/{name}', f'data:{mime};base64,{image}')
-    return css
+        mime = _MIME_TYPES.get(Path(name).suffix.lower()) or guess_type(name)[0] or "application/octet-stream"
+        return f"data:{mime};base64,{image}"
+
+    return _ASSET_URL.sub(embed, css)
 
 
 def build_scene(title):
     """Return the message and input containers without changing chat state."""
     st.set_page_config(page_title=title, page_icon="🎄", layout="wide")
     assets = Path(__file__).with_name("static")
-    versions = tuple((assets / name).stat().st_mtime_ns for name in
-                     ("grinch.css", *_ARTWORK_FILES))
-    st.html(f"<style>{_stylesheet(versions)}</style>")
+    css = (assets / "grinch.css").read_text(encoding="utf-8")
+    st.html(f"<style>{_stylesheet(css, _artwork_versions(css))}</style>")
 
     with st.container(key="grinch-scene"):
         st.html(
