@@ -39,8 +39,8 @@ def _stylesheet(css, asset_versions):
 
 def build_scene(title):
     """Return the message and input containers without changing chat state."""
-    st.set_page_config(page_title=title, page_icon="🎄", layout="wide")
     assets = Path(__file__).with_name("static")
+    st.set_page_config(page_title=title, page_icon=str(assets / "grinch-avatar.png"), layout="wide")
     css = (assets / "grinch.css").read_text(encoding="utf-8")
     st.html(f"<style>{_stylesheet(css, _artwork_versions(css))}</style>")
 
