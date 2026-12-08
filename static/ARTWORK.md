@@ -8,6 +8,12 @@ CSS draws it once on the scene container. Transparent layout sections retain
 their original heights, message inset and input positioning. There are no
 separate scenery masks to double the outlines or crop the left snow cap.
 
+The tiny Grinch silhouette on the upper-right peak is restored directly from
+the original reference. A 52 x 52 pixel area at (884, 94) covers the regenerated
+figure with the original outline and placement. Its four-pixel feather is
+outside both figures, blending only the surrounding moon and snow. The
+rest of the unified scene and all chat geometry remain unchanged.
+
 The Code Tutor questions, replies, code, and input are native chat elements.
 Questions align right; replies have a small Grinch face beside the answer,
 wide code panels, icon-only Copy actions, and a retry icon on the latest
@@ -46,11 +52,11 @@ the full filename available on hover. The text field has its own bounded
 viewport beside the chip, so long questions cannot run behind attachments
 or the send button.
 
-Original source assets are retained for reference, but no longer layered
-onto the page:
+Original source assets are retained for reference:
 
 - `grinch-reference.webp` is a lossless conversion of the supplied 1024 x 1536
   reference. Its decoded RGB pixels were compared with the original and are identical.
+  Only the small silhouette restoration described above uses this source.
 - `grinch-clean.webp` contains an earlier cleaned parchment and input plate.
 - `grinch-title-fur.png` contains the generated storybook fur title treatment,
   which is already present in the unified scene.

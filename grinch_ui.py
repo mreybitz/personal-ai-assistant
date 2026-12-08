@@ -10,7 +10,7 @@ import streamlit as st
 
 _ARTWORK_FILES = (
     "grinch-scene.png", "crumpit-send.webp", "grinch-avatar.png",
-    "grinch-avatar-badge.png", "anti-christmas.png",
+    "grinch-avatar-badge.png", "anti-christmas.png", "grinch-reference.webp",
 )
 
 
