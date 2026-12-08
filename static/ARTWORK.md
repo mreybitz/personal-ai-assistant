@@ -24,8 +24,10 @@ that saves the full answer and code as UTF-8 Markdown without calling the AI.
 The empty-state emblem never enters conversation history or the OpenAI
 request. `anti-christmas.png` is retained as a source asset but is no longer
 drawn separately over the emblem in the supplied background.
-That transparent anti-Christmas emblem is also the browser tab icon, set
-through Streamlit's page configuration.
+`anti-christmas-favicon.png` is the browser tab version of that emblem, with
+a white fill inside the red circle and transparency outside the artwork.
+It is set through Streamlit's page configuration. The original emblem and
+the supplied full-page background are unchanged.
 
 `grinch.css` keeps the original coordinates at a 1024-pixel scene width and
 adapts the chat area for smaller screens. `grinch_ui.py` embeds only the
