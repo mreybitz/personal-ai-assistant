@@ -44,22 +44,6 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   position: relative;
   height: 30.2734375cqw; /* y 0..310 */
 }
-.grinch-masthead::after {
-  /* Restore the original tiny silhouette, covering the regenerated figure.
-     The opaque center preserves its exact pixels; only the surrounding
-     moon and snow blend into the continuous scene. */
-  content: "";
-  position: absolute;
-  left: 86.328125cqw; /* x 884 */
-  top: 9.1796875cqw; /* y 94 */
-  width: 5.078125cqw; /* 52px at native resolution */
-  height: 5.078125cqw;
-  background: url("app/static/grinch-reference.webp") -86.328125cqw -9.1796875cqw / 100cqw 150cqw no-repeat;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-              linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  mask-composite: intersect;
-  pointer-events: none;
-}
 .st-key-grinch-board.stVerticalBlock {
   position: relative;
   height: 85.9375cqw !important; /* y 310..1190 */
