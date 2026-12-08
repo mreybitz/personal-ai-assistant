@@ -39,11 +39,11 @@ keyboard, focus, and disabled behavior.
 
 `grinch-avatar.png` is the face-only version of the approved artwork, with
 the black silhouette, lime eyes, and grin on transparent alpha. Its original
-PNG bytes are preserved. It sits over `grinch-avatar-badge.png`, a generated
-parchment disk with burgundy trim and a continuous green fur border. The
-complete badge appears at 60 x 60 pixels within its original 40-pixel layout
-column, keeping the answer in the same position. The face fits inside the
-border, and "Coding Grinch" remains available to screen readers.
+PNG bytes are preserved. Only the head is displayed beside AI replies, at
+the same size and position as before. Its 40-pixel layout column and visual
+scale remain unchanged, and "Coding Grinch" stays available to screen readers.
+`grinch-avatar-badge.png` is retained as an unused source asset; its outer
+ring and parchment disk are no longer drawn.
 
 The question bar uses Streamlit's native code-file attachment control.
 Its selected-file preview stays inside the bar without changing the
