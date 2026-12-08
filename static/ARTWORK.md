@@ -1,14 +1,12 @@
 # Coding Grinch interface artwork
 
-The supplied reference is 1024 × 1536 pixels. `grinch-reference.webp` is a
-lossless format conversion of that exact image. Its decoded RGB pixels were
-compared with the original and are identical.
-
-`grinch-clean.webp` contains the cleaned parchment and input interiors. CSS
-uses only a small parchment region from this plate. The masthead outside
-the word "Grinch", fur frame, and candy-cane border use the original
-reference pixels through CSS background positioning. Scenery overlays are
-restricted to the mountain village, outer houses, and snow below the input.
+`grinch-scene.png` is the single 1024 x 1536 background used by the page.
+It is a clean plate of the approved festive scenery, with blank parchment
+and a blank dark input interior for the real chat widgets. The fur title,
+frame, snow, candy-cane bar, mountain and houses are all on the same plate.
+CSS draws it once on the scene container. Transparent layout sections retain
+their original heights, message inset and input positioning. There are no
+separate scenery masks to double the outlines or crop the left snow cap.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
 Questions align right; replies have a small Grinch face beside the answer,
@@ -20,16 +18,17 @@ that saves the full answer and code as UTF-8 Markdown without calling the AI.
 `anti-christmas.png` is a generated transparent storybook emblem: a crooked
 lime tree crossed out in red. It is centered in the empty conversation and
 clears when the first question or code file is submitted. It never enters
-the conversation history or the OpenAI request.
+the conversation history or the OpenAI request. It is separate from the
+background plate so it disappears without leaving a second baked-in emblem.
 
 `grinch.css` keeps the original coordinates at a 1024-pixel scene width and
-adapts the chat area for smaller screens. `grinch_ui.py` embeds the artwork
-to keep the interface portable without external asset requests.
+adapts the chat area for smaller screens. `grinch_ui.py` embeds only the
+active artwork to keep the interface portable without external asset requests.
 
 `crumpit-send.webp` is the generated Mount Crumpit Dispatch send-button
 artwork: a burgundy wax seal, lime upward arrow, and snowy cap on transparent
 alpha. It decorates the native accessible submit button and retains its
-keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
+keyboard, focus, and disabled behavior.
 
 `grinch-avatar.png` is the face-only version of the approved artwork, with
 the black silhouette, lime eyes, and grin on transparent alpha. Its original
@@ -38,11 +37,6 @@ parchment disk with burgundy trim and a continuous green fur border. The
 complete badge appears at 60 x 60 pixels within its original 40-pixel layout
 column, keeping the answer in the same position. The face fits inside the
 border, and "Coding Grinch" remains available to screen readers.
-`grinch-sender.png` retains the previous single-line nameplate artwork.
-
-`grinch-title-fur.png` contains the generated storybook fur treatment for
-the main title. The masthead overlays only the clipped region around the
-word "Grinch"; the rest of the page continues to use the reference artwork.
 
 The question bar uses Streamlit's native code-file attachment control.
 Its selected-file preview stays inside the bar without changing the
@@ -52,12 +46,20 @@ the full filename available on hover. The text field has its own bounded
 viewport beside the chip, so long questions cannot run behind attachments
 or the send button.
 
-`grinch-scenery.png` is an edited 1024 x 1536 plate with Grinch footprints,
-broken ornaments and abandoned presents in the foreground snow, festive
-lights and garlands on the side houses, and a snowy mountain without houses.
-The latest approved version adds a large broken present at the lower left,
-restores one foreground mountain hump, and uses solid curved Grinch-foot
-impressions without separate toe marks. The green foreground curl and
-stray gold cap beside the red bauble remain removed. CSS uses only these scenery regions, including
-a small patch outside the bar's left edge. The message bar retains its
-original reference background, borders, dimensions, controls, and positioning.
+Original source assets are retained for reference, but no longer layered
+onto the page:
+
+- `grinch-reference.webp` is a lossless conversion of the supplied 1024 x 1536
+  reference. Its decoded RGB pixels were compared with the original and are identical.
+- `grinch-clean.webp` contains an earlier cleaned parchment and input plate.
+- `grinch-title-fur.png` contains the generated storybook fur title treatment,
+  which is already present in the unified scene.
+- `grinch-sender.png` retains the previous single-line nameplate artwork.
+- `grinch-scenery.png` is the approved scenery source for the unified scene.
+  It has festive side houses, a snowy mountain without houses, one restored
+  foreground mountain hump, a large broken present at the lower left,
+  curved solid Grinch footprints without separate toe marks, gifts and
+  broken ornaments. The foreground green curl and stray gold cap are removed.
+  Its baked-in chat emblem and input controls were removed from the unified
+  plate to leave room for the real UI. The bar keeps its dimensions, controls
+  and positioning.
