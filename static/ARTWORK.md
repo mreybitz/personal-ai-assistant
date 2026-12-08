@@ -8,10 +8,13 @@ CSS draws it once on the scene container. Transparent layout sections retain
 their original heights, message inset and input positioning. There are no
 separate scenery masks to double the outlines or crop the left snow cap.
 
-The small sneaking Grinch on the upper-right peak is included directly in
-the unified plate, using the original silhouette as its design reference.
-There is no separate moon or mountain patch. The snow ridge stays continuous
-under his feet, and all chat geometry remains unchanged.
+The upper-right peak is blank in the unified plate. The original small Grinch
+is displayed from `grinch-reference.webp` through `grinch-peak-mask.svg`.
+This mask traces only the figure's connected dark outline in the original
+image: 522 pixels within bounds (892, 103) to (920, 141). It excludes the
+separate mountain pixels and all surrounding moon and snow. The CSS source
+window starts at (884, 94) and scales with the scene. The original pose is
+not redrawn, and there is no rectangular terrain patch or feathered ridge.
 
 The Code Tutor questions, replies, code, and input are native chat elements.
 Questions align right; replies have a small Grinch face beside the answer,
@@ -55,7 +58,7 @@ Original source assets are retained for reference:
 
 - `grinch-reference.webp` is a lossless conversion of the supplied 1024 x 1536
   reference. Its decoded RGB pixels were compared with the original and are identical.
-  It is a source reference and is not drawn separately on the page.
+  Its original peak silhouette is shown through the traced figure mask.
 - `grinch-clean.webp` contains an earlier cleaned parchment and input plate.
 - `grinch-title-fur.png` contains the generated storybook fur title treatment,
   which is already present in the unified scene.

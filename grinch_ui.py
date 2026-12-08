@@ -11,6 +11,7 @@ import streamlit as st
 _ARTWORK_FILES = (
     "grinch-scene.png", "crumpit-send.webp", "grinch-avatar.png",
     "grinch-avatar-badge.png", "anti-christmas.png",
+    "grinch-reference.webp", "grinch-peak-mask.svg",
 )
 
 
@@ -21,7 +22,7 @@ def _stylesheet(asset_versions):
     css = (assets / "grinch.css").read_text(encoding="utf-8")
     for name in _ARTWORK_FILES:
         image = b64encode((assets / name).read_bytes()).decode("ascii")
-        mime = "image/png" if name.endswith(".png") else "image/webp"
+        mime = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}[Path(name).suffix]
         css = css.replace(f'app/static/{name}', f'data:{mime};base64,{image}')
     return css
 
