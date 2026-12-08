@@ -34,7 +34,7 @@ keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
 `grinch-avatar.png` is the face-only version of the approved artwork, with
 the black silhouette, lime eyes, and grin on transparent alpha. Its original
 PNG bytes are preserved. It sits over `grinch-avatar-badge.png`, a generated
-parchment disk with burgundy trim, a green fur border, and a snowy cap. The
+parchment disk with burgundy trim and a continuous green fur border. The
 complete badge appears at 60 x 60 pixels within its original 40-pixel layout
 column, keeping the answer in the same position. The face fits inside the
 border, and "Coding Grinch" remains available to screen readers.
