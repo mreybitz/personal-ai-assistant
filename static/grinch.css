@@ -166,7 +166,8 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   height: 40px;
   padding: 0;
   border-radius: 0;
-  background: url("app/static/grinch-avatar.png") center / contain no-repeat;
+  background: url("app/static/grinch-avatar.png") center 60% / 78% 78% no-repeat,
+              url("app/static/grinch-avatar-badge.png") center / contain no-repeat;
   /* Enlarge visually by 20px while preserving the 40px layout column. */
   transform: scale(1.5);
   transform-origin: center;
