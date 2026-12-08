@@ -9,13 +9,13 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-MODEL = "gpt-4.1-mini"
-
-# Read your key from the .env file, then connect to OpenAI with it.
+# Read the provider settings from the .env file.
 # The key never appears in this file.
 load_dotenv()
+MODEL = os.environ["LLM_MODEL"]
 client = OpenAI(
-    api_key=os.environ["OPENAI_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 # The conversation is a list of messages. The system message sets the

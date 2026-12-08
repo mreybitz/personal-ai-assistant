@@ -62,9 +62,10 @@ TEST_INPUTS = [
 
 # Read the key, address and model from the .env file, the same way your app does.
 load_dotenv()
-MODEL = "gpt-4.1-mini"
+MODEL = os.environ["LLM_MODEL"]
 client = openai.OpenAI(
-    api_key=os.environ["OPENAI_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 

@@ -34,7 +34,7 @@ Don't do another recap of what the code means. Just lpython experiment.pyist a c
 [Line 2 code]"""
 
 # ---------- Settings ----------
-MODEL = "gpt-4.1-mini"
+MODEL = os.environ["LLM_MODEL"]
 MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 
@@ -42,7 +42,8 @@ MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 # from the app's secrets. Either way, it never appears in this file.
 load_dotenv()
 client = openai.OpenAI(
-    api_key=os.environ["OPENAI_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 chat, composer = build_scene(TITLE)

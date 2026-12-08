@@ -18,8 +18,8 @@ from dotenv import load_dotenv
 
 # ---------- Settings ----------
 # Change these only if you changed the model or provider in streamlit_app.py.
-MODEL = "google/gemma-4-26b-a4b-it:floor"
-BASE_URL = "https://openrouter.ai/api/v1"
+MODEL = os.environ["LLM_MODEL"]
+BASE_URL = os.environ["LLM_BASE_URL"]
 MAX_REPLY_TOKENS = 300  # your app uses 300 too, so a long reply can stop mid-sentence
 REPLIES_FILE = "replies.md"
 
@@ -90,7 +90,7 @@ if SYSTEM_PROMPT.strip() == STARTER_PROMPT:
         sys.exit(0)
 
 load_dotenv()
-key = os.environ.get("OPENROUTER_API_KEY")
+key = os.environ.get("LLM_API_KEY")
 if not key:
     print("No API key found. Run this and follow what it prints, then try again:")
     print("    python setup_check.py")

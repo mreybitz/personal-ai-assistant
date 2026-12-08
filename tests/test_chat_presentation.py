@@ -17,7 +17,11 @@ class ChatPresentationTests(unittest.TestCase):
     def setUp(self):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
-        self.stack.enter_context(patch.dict(os.environ, {"OPENAI_API_KEY": "test-only"}))
+        self.stack.enter_context(patch.dict(os.environ, {
+            "LLM_API_KEY": "test-only",
+            "LLM_BASE_URL": "https://api.openai.com/v1",
+            "LLM_MODEL": "gpt-4.1-mini",
+        }))
         factory = self.stack.enter_context(patch("openai.OpenAI"))
         self.api = factory.return_value.chat.completions.create
         self.api.return_value = SimpleNamespace(
