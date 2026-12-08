@@ -1,5 +1,5 @@
-/* One continuous 1024 x 1536 plate keeps the illustrated edges aligned.
-   Native messages and controls sit over its blank parchment and input. */
+/* Display the supplied 1024 x 1536 artwork unchanged and in full.
+   Native messages and controls sit over the illustrated chat and input. */
 :root {
   --grinch-ink: #10110e;
   --grinch-code: #172229;
@@ -33,7 +33,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   position: relative;
   gap: 0;
   font-family: Arial, sans-serif;
-  background: url("app/static/grinch-scene.png") center top / 100% auto no-repeat;
+  background: url("app/static/grinch-scenery.png") center top / contain no-repeat;
 }
 .st-key-grinch-scene > [data-testid="stVerticalBlock"] { gap: 0; }
 .st-key-grinch-scene [data-testid="stHtml"] { margin: 0; }
@@ -44,19 +44,6 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   position: relative;
   height: 30.2734375cqw; /* y 0..310 */
 }
-.grinch-masthead::after {
-  /* Show the original figure through its traced silhouette only.
-     The mask excludes all moon, snow and terrain from the source image. */
-  content: "";
-  position: absolute;
-  left: 86.328125cqw; /* source crop starts at (884, 94) */
-  top: 9.1796875cqw;
-  width: 5.078125cqw; /* 52 x 52 at native scene resolution */
-  height: 5.078125cqw;
-  background: url("app/static/grinch-reference.webp") -86.328125cqw -9.1796875cqw / 100cqw 150cqw no-repeat;
-  mask: url("app/static/grinch-peak-mask.svg") center / 100% 100% no-repeat;
-  pointer-events: none;
-}
 .st-key-grinch-board.stVerticalBlock {
   position: relative;
   height: 85.9375cqw !important; /* y 310..1190 */
@@ -65,8 +52,21 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   isolation: isolate;
 }
 .st-key-grinch-board > [data-testid="stLayoutWrapper"] { position: static; }
+.st-key-grinch-board:has([data-testid="stChatMessage"])::before {
+  /* Cover the baked-in emblem with a native chat surface once messages exist.
+     This is a CSS fill inside the parchment, not another artwork crop. */
+  content: "";
+  position: absolute;
+  inset: 9% 12% 7%;
+  background: radial-gradient(ellipse at 50% 45%, #ffe9c5, #fbe2b9);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+              linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
 .st-key-grinch-messages.stVerticalBlock {
   position: absolute;
+  z-index: 1;
   top: 11.93181818%; /* global y 415 */
   /* Keep the entire scroll track inside the narrowest part of the parchment. */
   left: 16.40625%; /* x 168 */
@@ -97,7 +97,8 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   width: clamp(180px, 34cqw, 310px);
   max-width: 85%;
   aspect-ratio: 1;
-  background: url("app/static/anti-christmas.png") center / contain no-repeat;
+  /* The supplied background already contains the empty-chat emblem. */
+  background: none;
 }
 /* Code Tutor: compact questions on the right, broad Grinch replies on the left. */
 .st-key-grinch-messages [data-testid="stChatMessage"] {
