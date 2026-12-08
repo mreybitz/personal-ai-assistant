@@ -32,10 +32,12 @@ alpha. It decorates the native accessible submit button and retains its
 keyboard, focus, and disabled behavior. The surrounding page art is unchanged.
 
 `grinch-avatar.png` is the face-only version of the approved artwork, with
-the black silhouette, lime eyes, and grin on transparent alpha. It appears
-at 60 x 60 pixels using a visual transform within its original 40-pixel
-column, so enlarging it does not move the answer. "Coding Grinch"
-remains available to screen readers. The generated PNG bytes are preserved.
+the black silhouette, lime eyes, and grin on transparent alpha. Its original
+PNG bytes are preserved. It sits over `grinch-avatar-badge.png`, a generated
+parchment disk with burgundy trim and a continuous green fur border. The
+complete badge appears at 60 x 60 pixels within its original 40-pixel layout
+column, keeping the answer in the same position. The face fits inside the
+border, and "Coding Grinch" remains available to screen readers.
 `grinch-sender.png` retains the previous single-line nameplate artwork.
 
 `grinch-title-fur.png` contains the generated storybook fur treatment for
