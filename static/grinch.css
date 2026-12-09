@@ -196,6 +196,10 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 .st-key-grinch-messages [data-testid="stCode"] .token.string { color: #d9ef35; }
 .st-key-grinch-messages [data-testid="stCode"] .token.number { color: #ffe600; }
 .st-key-grinch-messages [data-testid="stCode"] .token.comment { color: #a2b2ae; }
+.st-key-grinch-messages [data-testid="stCode"] .linenumber {
+  color: #a2b2ae !important;
+  font-style: normal;
+}
 .st-key-grinch-messages [data-testid="stCode"] button {
   color: #f7f7ef;
   opacity: 1;
