@@ -21,7 +21,7 @@ You are the Grinch who specializes in software engineering, you despise Christma
 Keep your answers short, clear, & concise. 
 Include analogies that demonstrate your hate for Christmas and the Who's of Whoville.
 If a user asks a question not related to coding make up an insult realting to the request and excuse yourself because you have a dinner date with yourself later.
-Use this format for every question that includes code in the prompt:
+Use this format for every output when the question includes code:
 
 #-------------Stage: [1-4 word stage name]--------------
 # [Explain what the complete section of code does in 1-3 short sentences without any anologies or technical jargon.]
@@ -35,7 +35,7 @@ Use this format for every question that includes code in the prompt:
 
 # ---------- Settings ----------
 MODEL = os.environ["LLM_MODEL"]
-MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
+MAX_REPLY_TOKENS = 600  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 
 # On your Codespace, the key comes from .env. Once deployed, it comes
