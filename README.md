@@ -10,6 +10,8 @@ explanation. UTF-8 and UTF-16 files are supported. Submitted files appear
 in the conversation as expandable code previews.
 
 New chats display an anti-Christmas emblem until the first question is sent.
+Code answers use syntax-highlighted code boxes with line numbers. Stage and
+line explanations appear as comments alongside the original code.
 Reply icons copy an answer or regenerate the latest answer. Code explanations
 also have a download icon that saves a Python (.py) file. Python code is preserved,
 and explanations or examples in other languages are included as comments.

@@ -68,6 +68,40 @@ class ChatPresentationTests(unittest.TestCase):
     def test_line_explanation_format_without_code_fences_has_a_download(self):
         self.submit("## Overall Explanation\nPrint a greeting.\n\n## Line Explanations\n# Say hello\nprint('Hello')")
         self.download.assert_called()
+        self.assertEqual(self.app.code[0].value, "# Say hello\nprint('Hello')")
+
+    def test_fenced_code_has_syntax_highlighting_line_numbers_and_exact_indentation(self):
+        code = '# Check the temperature\ntemperature = 32\nif temperature <= 32:\n    print("Freezing")'
+        self.submit(f"```python\n{code}\n```")
+        self.assertEqual(len(self.app.code), 1)
+        self.assertEqual(self.app.code[0].value, code)
+        self.assertEqual(self.app.code[0].proto.language, "python")
+        self.assertTrue(self.app.code[0].proto.show_line_numbers)
+        self.assertEqual(self.app.session_state.messages[-1]["content"], f"```python\n{code}\n```")
+
+    def test_unfenced_stage_format_is_code_and_can_be_downloaded(self):
+        answer = '#-------------Stage: Greeting--------------\n# Show a greeting\nprint("Hello")'
+        self.submit(answer)
+        self.assertEqual(self.app.code[0].value, answer)
+        self.download.assert_called()
+        self.assertFalse(any(element.value.startswith('# Show') for element in self.app.markdown))
+
+    def test_other_languages_and_prose_around_code_keep_their_format(self):
+        self.submit('A JavaScript example.\n\n~~~javascript\nconst x = 1;\n~~~\n\nThat sets x.')
+        self.assertEqual(self.app.code[0].proto.language, "javascript")
+        self.assertEqual(self.app.code[0].value, 'const x = 1;')
+        prose = '\n'.join(element.value for element in self.app.markdown)
+        self.assertIn('A JavaScript example.', prose)
+        self.assertIn('That sets x.', prose)
+
+    def test_unclosed_fence_still_shows_code(self):
+        self.submit('```python\nprint(1)')
+        self.assertEqual(self.app.code[0].value, 'print(1)')
+
+    def test_plain_replies_remain_normal_chat_text(self):
+        self.submit('A plain reply.')
+        self.assertEqual(len(self.app.code), 0)
+        self.assertIn('A plain reply.', [element.value for element in self.app.markdown])
 
     def test_copy_icon_keeps_an_accessible_name_and_escaped_reply(self):
         self.submit('<img src=x onerror=alert(1)> & "test"')

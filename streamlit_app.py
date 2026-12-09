@@ -22,7 +22,14 @@ Keep your answers short, clear, & concise.
 Include analogies that demonstrate your hate for Christmas and the Who's of Whoville.
 If a user asks a question not related to coding make up an insult realting to the request and excuse yourself because you have a dinner date with yourself later.
 Use this format for every output when the question includes code:
+Put the entire stage explanation and annotated code inside a fenced code block.
+Label the fence with the code's language, such as python for Python code.
+Preserve the original code and indentation exactly. Add the explanations as
+comments above the relevant lines, using that language's comment syntax.
+Do not put code or its explanation comments outside the code block.
+For Python, use this structure:
 
+```python
 #-------------Stage: [1-4 word stage name]--------------
 # [Explain what the complete section of code does in 1-3 short sentences without any anologies or technical jargon.]
 
@@ -31,6 +38,7 @@ Use this format for every output when the question includes code:
 
 # [Line 2 short explanation]
 [Line 2 code]
+```
 """
 
 # ---------- Settings ----------
@@ -69,6 +77,7 @@ for index, message in enumerate(st.session_state.messages):
             can_retry=(index == len(st.session_state.messages) - 1 and messages_sent < MAX_MESSAGES),
             attachment=st.session_state.code_attachments.get(index),
             can_download=(index > 0 and index - 1 in st.session_state.code_attachments),
+            code_language=st.session_state.code_attachments.get(index - 1, {}).get("language", "python"),
         ) or retry_requested
 
 if messages_sent >= MAX_MESSAGES:

@@ -13,6 +13,56 @@ from code_downloads import python_download
 
 _ASSET_URL = re.compile(r"app/static/([A-Za-z0-9_.-]+)")
 _MIME_TYPES = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
+_CODE_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n?$")
+_STAGE_COMMENT = re.compile(r"(?im)^\s*#\s*-+\s*Stage:")
+_LINE_EXPLANATIONS = re.compile(r"(?im)^#{1,6}[ \t]+(?:Code and )?Line Explanations[^\n]*(?:\n|$)")
+
+
+def _render_unfenced_answer(text, language):
+    """Keep older annotated answers in a code box even without Markdown fences."""
+    if not text.strip():
+        return False
+    if _STAGE_COMMENT.search(text):
+        st.code(text.strip("\r\n"), language=language, line_numbers=True)
+        return True
+    heading = _LINE_EXPLANATIONS.search(text)
+    if heading and text[heading.end():].strip():
+        st.markdown(text[:heading.end()])
+        st.code(text[heading.end():].strip("\r\n"), language=language, line_numbers=True)
+        return True
+    st.markdown(text)
+    return False
+
+
+def _render_answer(content, language):
+    """Render code separately from prose, preserving source spacing and comments."""
+    pending = []
+    fence = None
+    code_language = language
+    has_code = False
+    for line in content.splitlines(keepends=True):
+        marker = _CODE_FENCE.match(line)
+        if marker and fence is None:
+            has_code = _render_unfenced_answer("".join(pending), language) or has_code
+            pending.clear()
+            fence = marker.group(1)
+            label = marker.group(2).strip().split()
+            code_language = label[0].lower() if label else language
+            if code_language in {"py", "py3", "python3"}:
+                code_language = "python"
+        elif (marker and marker.group(1)[0] == fence[0]
+              and len(marker.group(1)) >= len(fence) and not marker.group(2).strip()):
+            st.code("".join(pending).rstrip("\r\n"), language=code_language, line_numbers=True)
+            has_code = True
+            pending.clear()
+            fence = None
+        else:
+            pending.append(line)
+    # A reply cut off before its closing fence should still look like source code.
+    if fence is not None:
+        st.code("".join(pending).rstrip("\r\n"), language=code_language, line_numbers=True)
+        return True
+    return _render_unfenced_answer("".join(pending), language) or has_code
 
 
 def _artwork_versions(css):
@@ -63,9 +113,11 @@ def build_scene(title):
     return messages, composer
 
 
-def render_message(role, content, *, message_key, can_retry=False, attachment=None, can_download=False):
+def render_message(role, content, *, message_key, can_retry=False, attachment=None, can_download=False,
+                   code_language="python"):
     """Render Code Tutor messages with native Markdown and copyable code."""
     retry = False
+    has_code = False
     with st.chat_message(role):
         if role == "assistant":
             st.html('<span class="grinch-sr-only">Coding Grinch</span>')
@@ -73,6 +125,8 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
             st.write(attachment["question"])
             with st.expander(f'📎 {attachment["name"]}', expanded=False):
                 st.code(attachment["code"], language=attachment["language"])
+        elif role == "assistant":
+            has_code = _render_answer(content, code_language)
         else:
             st.write(content)
         if role == "assistant":
@@ -121,7 +175,7 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
                                       icon=":material/replay:",
                                       help="Generate another answer to your last question.")
                 # Save Python source with explanatory comments without rerunning the model.
-                if can_download or re.search(r"(?im)```|~~~|`[^`\n]+`|^#{1,6}\s+(?:Code and )?Line Explanations\b", content):
+                if can_download or has_code or re.search(r"(?im)```|~~~|`[^`\n]+`|^#{1,6}\s+(?:Code and )?Line Explanations\b", content):
                     st.download_button(
                         "Download Python file", data=python_download(content).encode("utf-8"),
                         file_name="coding-grinch-explanation.py", mime="text/x-python",

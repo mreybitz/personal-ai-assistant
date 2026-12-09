@@ -65,6 +65,14 @@ class AttachmentFlowTests(unittest.TestCase):
         self.submit(value(text=""))
         self.assertTrue(self.api.call_args.kwargs["messages"][-1]["content"].startswith("Explain the code in this file."))
 
+    def test_unfenced_reply_uses_the_attached_files_language(self):
+        self.api.return_value.choices[0].message.content = '## Line Explanations\n// Print one\nconsole.log(1);'
+        file = SimpleNamespace(name="example.js", getvalue=lambda: b"console.log(1);")
+        self.submit(SimpleNamespace(text="Explain this", files=[file]))
+        answer = self.app.chat_message[1].code[0]
+        self.assertEqual(answer.value, '// Print one\nconsole.log(1);')
+        self.assertEqual(answer.proto.language, 'javascript')
+
     def test_retry_keeps_the_attached_question(self):
         self.submit(value())
         self.app.run()
