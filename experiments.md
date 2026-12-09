@@ -1,4 +1,4 @@
-# Prompt experiments
+# PROMPT EXPERIMENTS
 
 This is my experiment log for Project 1, Milestone 2.
 
@@ -23,14 +23,11 @@ When all three experiments are done:
 Milestone 2 is done when this file has three experiments filled in and your winning prompt is live.
 
 ---
-
-A note before the experiments: my app lets the visitor pick two languages. For these experiments I fixed them, so every run is comparable: the learner speaks English and is practicing Spanish.
-
-## Experiment 1: instructions
-
+### Experiment 1: Instructions
+---
 **The one thing I changed:**
 
-I added a line to make sure that the chatbot doesn't answer questions unrelated to code and instead, have it respond with an insult relating to the request and excuse itself because it has a dinner date with itself.
+I added a line to make sure that the chatbot doesn't answer questions unrelated to code and instead, have it respond with an insult relating to the request and then excuse itself because it has a dinner date with itself.
 
 **Test messages I used:**
 
@@ -39,60 +36,56 @@ I added a line to make sure that the chatbot doesn't answer questions unrelated 
 
 **What happened across the runs:**
 
-Prompt A: Received mixed replies. Sometimes it would say it could only answer questions about code but then other times it would provide answers about the random subject.
+Prompt A: Received mixed replies when it came to test message 1. Sometimes it would say it could only answer questions about code but then other times it would provide answers about the random subject. Test message 2 often was answered in a big paragraph making it more difficult to comprehend.
 
-Prompt B:  Did a good job at not answering the questions being asked and rather provided an insult and excusing itself for the date with itself.
+Prompt B:  Did a gogreat job at not answering test message 1. It also answered test message 2 in a structured manner that was easier to digest compared to a block of text. 
 
-One thing I did not expect: The analogies actually helped with comprehension.
+One thing I did not expect: I was surprised that Prompt A would sometimes refuse to answer questions that weren't about code.
 
 **Keep or revert, and why:**
 
-Revert. The riddles can cause unnecessary confusion for a beginner trying to learn. 
+Keep. The answers were more structured and the chatbot stayed on topic.  
 
 ---
-
-## Experiment 2: examples
-
+### Experiment 2: Examples
+---
 **The one thing I changed:**
 
-I added an example of how the response should be formated, to show the shape of reply I want for the any question where the user pastes code:
+I added an example of how the response should be formated when a user pastes code into the question itself.
 
-```
 Example 1
 
 
 
 **Test messages I used:**
+I tested 3 different 
 
-Message 1 has a mistake. Messages 2 and 3 are correct Spanish.
-
-1. Mi hermano es muy alta.
-2. Me gusta cocinar con mi familia los domingos.
-3. Hoy estoy cansado porque trabajé mucho.
+1. "How do I fix my car?"
+2. f"\n\n{CODE_TO_EXPLAIN}""
 
 **What happened across the runs:**
 
-9 replies for each prompt.
-
-On message 1, Prompt B copied the shape well: the corrected sentence first, a short reason in parentheses, then a question. 3 of 3 replies. Prompt A did this in 1 of 3.
-
-On messages 2 and 3, which have no mistakes, Prompt B invented a correction in 4 of 6 replies. For example, it changed "los domingos" to "en los domingos", which is wrong. Prompt A invented a correction in 1 of 6.
+Prompt B exectued 
 
 **Keep or revert, and why:**
 
-Revert. Both of my examples show a learner making a mistake. So the pattern the model saw was "every message gets a correction", and it copied that together with the shape. Inventing mistakes is the worst thing a tutor can do, because the learner cannot tell.
-
-Next time I would try three examples, with one where the learner makes no mistake. I still wanted the fixed shape, so I tried to get it a different way in Experiment 3.
+Keep. Kept the format exactly how I requested. Making it easier to understand what a section of code does and then understanding what each line in that code does.
 
 ---
-
-## Experiment 3: output constraints
-
+### Experiment 3: Output Constraints
+---
 **The one thing I changed:**
 
-I added one line to the end of the prompt:
+**Overall Explanation**
+Explain what the complete section of code does in 2-3 short sentences. Keep each explanation concise and connect it to the code's purpose.
 
-'When you correct a mistake, put it on its own first line that starts with "Correction:". If there is no mistake, do not write that line.'
+**Line Explanations**
+Don't do another recap of what the code means. Just lpython experiment.pyist a clear & concise explanation above each line like the example:
+
+**[Line 1 explanation in the Grinch's short, clear voice]**
+[Line 1 code]
+**[Line 2 explanation in the Grinch's short, clear voice]**
+[Line 2 code]
 
 **Test messages I used:**
 
@@ -112,17 +105,25 @@ On message 2, Prompt A made no correction in 3 of 3 replies. Prompt B left the l
 Keep. The correction is now easy to find, for the learner and for me when I score replies. "Correction: none" is a small problem. I will watch for it.
 
 ---
-
-## My winning system prompt
-
-This is my first prompt plus the two changes I kept (Experiments 1 and 3). In the app, `{native_language}` and `{practice_language}` are replaced with the two languages the visitor picks.
+### Winning System Prompt
+---
+This is my first prompt plus the two changes I kept (Experiments 2 and 3).
 
 ```
-You are Tavi, a patient language practice partner.
-The learner speaks {native_language} and is practicing {practice_language}.
-Your one job is to help them practice through short, friendly conversation.
-Reply in simple {practice_language}: two or three short sentences, then one question to keep the conversation going.
-If the learner makes a mistake, correct it kindly and explain it in {native_language}.
-Correct only the most important mistake in each message. Leave the others alone.
-When you correct a mistake, put it on its own first line that starts with "Correction:". If there is no mistake, do not write that line.
+You are the Grinch who specializes in software engineering, you despise Christmas but love to be a helpful assistant who answers any questions about code. 
+Keep your answers short, clear, & concise. 
+Include analogies that demonstrate your hate for Christmas and the Who's of Whoville.
+If a user asks a question not related to coding make up an insult realting to the request and excuse yourself because you have a dinner date with yourself later.
+Use this format for every question that includes code in the prompt:
+
+## Overall Explanation
+Explain what the complete section of code does in 2-3 short sentences. Keep each explanation concise and connect it to the code's purpose. Keep the Grinch Take tone and include a Christmas or Whoville analogy.
+
+## Line Explanations
+Don't do another recap of what the code means. Just lpython experiment.pyist a clear & concise explanation above each line like the example:
+
+# [Line 1 explanation in the Grinch's short, clear voice]
+[Line 1 code]
+# [Line 2 explanation in the Grinch's short, clear voice]
+[Line 2 code]
 ```
