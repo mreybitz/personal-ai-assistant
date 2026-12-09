@@ -294,6 +294,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 
 .st-key-grinch-composer.stVerticalBlock {
   --grinch-input-height: 7.2265625cqw;
+  --grinch-editor-height: clamp(160px, 30dvh, 280px);
   position: relative;
   height: 9.765625cqw !important; /* y 1190..1290 */
   flex: none;
@@ -301,7 +302,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 }
 .st-key-grinch-composer > [data-testid="stElementContainer"] { position: static; }
 .st-key-grinch-composer [data-testid="stChatInput"] {
-  --grinch-text-start: max(6cqw, 40px);
+  --grinch-text-start: max(10.5cqw, 76px);
   --grinch-text-end: max(9cqw, 54px);
   --grinch-file-right: max(8cqw, 50px);
   --grinch-file-width: clamp(110px, 23cqw, 236px);
@@ -358,6 +359,81 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   scrollbar-width: none;
 }
 .st-key-grinch-composer textarea::-webkit-scrollbar { display: none; }
+.grinch-composer-tools { height: 0; }
+.grinch-expand-input {
+  position: absolute;
+  top: calc(.87890625cqw + var(--grinch-input-height) / 2);
+  left: calc(11.1328125cqw + max(5.4cqw, 34px));
+  transform: translateY(-50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 3.5cqw, 36px);
+  height: clamp(24px, 3.5cqw, 36px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #26383d;
+  color: #d5e5a0;
+  cursor: pointer;
+}
+.grinch-expand-input span {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5M3 3l6 6m12-6-6 6m6 12-6-6M3 21l6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.grinch-expand-input:hover { color: #d4ed22; background: #354b40; }
+.grinch-expand-input:focus-visible { outline: 2px solid #f3f7d5; outline-offset: 2px; }
+.grinch-editor-heading { display: none; }
+.st-key-grinch-composer[data-grinch-expanded="true"] { z-index: 3; }
+.st-key-grinch-composer[data-grinch-expanded="true"] .grinch-editor-heading {
+  position: absolute;
+  top: calc(.87890625cqw - var(--grinch-editor-height) - 34px);
+  left: 11.1328125cqw;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 77.34375cqw;
+  height: 34px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #425359;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #25373c;
+  color: #e7efbf;
+  font: 600 clamp(10px, 1.4cqw, 13px)/1.2 Arial, sans-serif;
+}
+.grinch-editor-heading span:last-child { font-weight: 400; }
+.st-key-grinch-composer[data-grinch-expanded="true"] [data-testid="stChatInput"],
+.st-key-grinch-composer[data-grinch-expanded="true"] [data-testid="stChatInput"] > div,
+.st-key-grinch-composer[data-grinch-expanded="true"] [data-testid="stChatInput"] > div > div {
+  overflow: visible;
+}
+.st-key-grinch-composer[data-grinch-expanded="true"] textarea {
+  inset: calc(-1 * var(--grinch-editor-height)) auto auto 0;
+  z-index: 6;
+  width: 100%;
+  height: var(--grinch-editor-height) !important;
+  max-height: var(--grinch-editor-height);
+  padding: 12px 16px;
+  border: 1px solid #425359;
+  border-radius: 0 0 12px 12px;
+  background: #172229;
+  box-shadow: 0 5px 18px #0006;
+  font: clamp(12px, 1.6cqw, 16px)/1.5 Consolas, "Courier New", monospace;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a5bd38 #172229;
+}
+.st-key-grinch-composer[data-grinch-expanded="true"] textarea::-webkit-scrollbar { display: initial; }
+.st-key-grinch-composer[data-grinch-expanded="true"] .grinch-expand-input span {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h5V3m13 5h-5V3m0 18v-5h5M3 16h5v5M8 8 3 3m13 5 5-5m-5 13 5 5M8 16l-5 5'/%3E%3C/svg%3E");
+}
 .st-key-grinch-composer textarea::placeholder {
   color: #f8f8f8;
   -webkit-text-fill-color: #f8f8f8;

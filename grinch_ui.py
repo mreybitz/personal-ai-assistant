@@ -113,6 +113,21 @@ def build_scene(title):
     return messages, composer
 
 
+def render_composer_tools():
+    """Expand the native input in place so its unsent draft and file stay intact."""
+    script = (Path(__file__).with_name("static") / "grinch-composer.js").read_text(encoding="utf-8")
+    st.html(
+        '<div class="grinch-composer-tools">'
+        '<button type="button" class="grinch-expand-input" aria-expanded="false" '
+        'aria-label="Expand code editor" title="Expand code editor">'
+        '<span aria-hidden="true"></span></button>'
+        '<div class="grinch-editor-heading" aria-hidden="true">'
+        '<span>Code draft</span><span>Shift+Enter: new line</span></div></div>'
+        f'<script>{script}</script>',
+        unsafe_allow_javascript=True,
+    )
+
+
 def render_message(role, content, *, message_key, can_retry=False, attachment=None, can_download=False,
                    code_language="python"):
     """Render Code Tutor messages with native Markdown and copyable code."""

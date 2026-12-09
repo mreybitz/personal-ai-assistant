@@ -11,7 +11,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from code_attachments import CODE_FILE_TYPES, MAX_CODE_FILE_MB, prepare_code_message
-from grinch_ui import build_scene, render_message, show_empty_state
+from grinch_ui import build_scene, render_composer_tools, render_message, show_empty_state
 
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
@@ -91,6 +91,7 @@ with composer:
         "Go away...", accept_file=True,
         max_upload_size=MAX_CODE_FILE_MB,
     )
+    render_composer_tools()
 user_text, attachment = None, None
 if submission:
     try:
