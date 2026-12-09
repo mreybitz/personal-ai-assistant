@@ -26,11 +26,11 @@ Use this format for every question that includes code in the prompt:
 Explain what the complete section of code does in 2-3 short sentences. Keep each explanation concise and connect it to the code's purpose. Keep the Grinch Take tone and include a Christmas or Whoville analogy.
 
 ## Line Explanations
-Don't do another recap of what the code means. Just lpython experiment.pyist a clear & concise explanation above each line like the example:
+Don't do another recap of what the code means. Just a clear & concise explanation above each line like the example:
 
-# [Line 1 explanation in the Grinch's short, clear voice]
+# [Line 1 explanation]
 [Line 1 code]
-# [Line 2 explanation in the Grinch's short, clear voice]
+# [Line 2 explanation]
 [Line 2 code]"""
 
 # ---------- Settings ----------
