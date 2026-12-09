@@ -1,17 +1,20 @@
 (() => {
-  const hideNativeLoadingScreen = view => {
+  const removeLegacyLoadingOption = view => {
     try {
       const url = new URL(view.location.href);
-      if (url.searchParams.getAll('embed_options').some(value => value.toLowerCase() === 'hide_loading_screen')) return;
-      url.searchParams.append('embed_options', 'hide_loading_screen');
-      // Keep Streamlit's own placeholders off on refresh, without navigating or rerunning.
+      const options = url.searchParams.getAll('embed_options');
+      if (!options.some(value => value.toLowerCase() === 'hide_loading_screen')) return;
+      url.searchParams.delete('embed_options');
+      options.filter(value => value.toLowerCase() !== 'hide_loading_screen')
+        .forEach(value => url.searchParams.append('embed_options', value));
+      // Clean up the old loading flag without navigating, clearing drafts, or changing other options.
       view.history.replaceState(view.history.state, '', url.href);
     } catch {
       // A page embedding the app from another origin owns its own URL.
     }
   };
-  hideNativeLoadingScreen(window);
-  if (window.parent !== window) hideNativeLoadingScreen(window.parent);
+  removeLegacyLoadingOption(window);
+  if (window.parent !== window) removeLegacyLoadingOption(window.parent);
 
   const button = document.querySelector('.grinch-expand-input');
   const composer = button?.closest('.st-key-grinch-composer');
