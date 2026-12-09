@@ -4,10 +4,14 @@ Run it from the terminal:
     streamlit run app.py
 """
 
-import os
-
-import openai
+from pathlib import Path
 import streamlit as st
+
+# Style Streamlit's initial placeholders before slower imports or client setup.
+st.html(Path(__file__).with_name("static") / "grinch-startup.css")
+
+import os
+import openai
 from dotenv import load_dotenv
 
 from code_attachments import CODE_FILE_TYPES, MAX_CODE_FILE_MB, prepare_code_message

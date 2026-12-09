@@ -24,3 +24,4 @@ and explanations or examples in other languages are included as comments.
 
 Run the application with `streamlit run streamlit_app.py`.
 Run the attachment checks with `python -m unittest discover -s tests -v`.
+Run the startup URL checks with `node --test tests/test_startup_url.cjs`.

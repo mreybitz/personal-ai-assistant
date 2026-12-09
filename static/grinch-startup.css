@@ -4,7 +4,8 @@ html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 }
 html, body { overflow: hidden; }
 [data-testid="stHeader"], [data-testid="stToolbar"],
-[data-testid="stStatusWidget"], #MainMenu { display: none !important; }
+[data-testid="stStatusWidget"], [data-testid="stAppSkeleton"],
+[data-testid="stSkeleton"], #MainMenu { display: none !important; }
 .st-key-grinch-scene:not([data-grinch-ready="true"]) {
   visibility: hidden;
   pointer-events: none;
