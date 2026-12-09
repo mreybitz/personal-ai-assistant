@@ -93,6 +93,8 @@ def build_scene(title):
     """Return the message and input containers without changing chat state."""
     assets = Path(__file__).with_name("static")
     st.set_page_config(page_title=title, page_icon=str(assets / "anti-christmas-favicon.png"), layout="wide")
+    # Hide partial UI with a small first message, before sending the large artwork CSS.
+    st.html(assets / "grinch-startup.css")
     css = (assets / "grinch.css").read_text(encoding="utf-8")
     st.html(f"<style>{_stylesheet(css, _artwork_versions(css))}</style>")
 

@@ -4,6 +4,44 @@
   if (!composer) return;
 
   const input = () => composer.querySelector('[data-testid="stChatInput"] textarea');
+  const scene = composer.closest('.st-key-grinch-scene');
+  if (scene && scene.dataset.grinchReady !== 'true' && !scene.dataset.grinchLoading) {
+    scene.dataset.grinchLoading = 'true';
+    let observer;
+    let started = false;
+    const reveal = () => {
+      // Show the decoded illustration and the laid-out controls in the same paint.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (scene.isConnected) scene.dataset.grinchReady = 'true';
+        delete scene.dataset.grinchLoading;
+      }));
+    };
+    const prepareScene = () => {
+      if (started || !scene.isConnected) {
+        observer?.disconnect();
+        return;
+      }
+      const style = getComputedStyle(scene);
+      const textarea = input();
+      if (style.getPropertyValue('--grinch-ui-styled').trim() !== '1'
+          || !textarea || !textarea.getBoundingClientRect().height) return;
+      const background = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/);
+      if (!background) return;
+      started = true;
+      observer?.disconnect();
+      const artwork = new Image();
+      artwork.src = background[1];
+      artwork.decode().then(reveal, () => {
+        // Keep controls usable if an image cannot be decoded.
+        console.warn('Coding Grinch artwork could not be decoded.');
+        reveal();
+      });
+    };
+    observer = new MutationObserver(prepareScene);
+    // Style-only Streamlit HTML can arrive outside the visible scene container.
+    observer.observe(document.documentElement, {childList: true, subtree: true, characterData: true});
+    prepareScene();
+  }
   const refreshButton = () => {
     const toggle = composer.querySelector('.grinch-expand-input');
     const textarea = input();
