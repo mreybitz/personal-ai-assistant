@@ -79,7 +79,7 @@ if messages_sent >= MAX_MESSAGES:
 # ---------- Part 3: the call ----------
 with composer:
     submission = st.chat_input(
-        "Go away...", accept_file=True, file_type=CODE_FILE_TYPES,
+        "Go away...", accept_file=True,
         max_upload_size=MAX_CODE_FILE_MB,
     )
 user_text, attachment = None, None
