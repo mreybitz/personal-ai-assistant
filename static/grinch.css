@@ -183,6 +183,13 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   background: #172229;
 }
 .st-key-grinch-messages [data-testid="stCode"] pre {
+  /* Keep both scrollbars reachable inside the editor, separate from the thread. */
+  max-height: clamp(140px, 32dvh, 360px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a5bd38 #172229;
   background: #172229;
   color: #f7f7ef;
   font-size: clamp(12px, 1.8cqw, 18px);
