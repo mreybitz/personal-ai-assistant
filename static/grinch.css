@@ -135,7 +135,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   width: 100%;
   margin: 0;
   color: #15160f;
-  font-size: clamp(14px, 2cqw, 20px);
+  font-size: clamp(13px, 1.8cqw, 18px);
 }
 .st-key-grinch-messages [data-testid="stChatMessageContent"] [data-testid="stVerticalBlock"] {
   gap: .55rem;
@@ -198,7 +198,7 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
   scrollbar-color: #a5bd38 #172229;
   background: #172229;
   color: #f7f7ef;
-  font-size: clamp(12px, 1.8cqw, 18px);
+  font-size: clamp(11px, 1.6cqw, 16px);
 }
 .st-key-grinch-messages [data-testid="stCode"] code {
   background: transparent;
