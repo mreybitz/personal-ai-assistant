@@ -8,6 +8,8 @@ import re
 
 import streamlit as st
 
+from code_downloads import python_download
+
 
 _ASSET_URL = re.compile(r"app/static/([A-Za-z0-9_.-]+)")
 _MIME_TYPES = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
@@ -118,13 +120,13 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
                     retry = st.button("Try again", key=f"retry-{message_key}",
                                       icon=":material/replay:",
                                       help="Generate another answer to your last question.")
-                # Save the full explanation, including code, without rerunning the model.
+                # Save Python source with explanatory comments without rerunning the model.
                 if can_download or re.search(r"(?im)```|~~~|`[^`\n]+`|^#{1,6}\s+(?:Code and )?Line Explanations\b", content):
                     st.download_button(
-                        "Download explanation", data=content.encode("utf-8"),
-                        file_name="coding-grinch-explanation.md", mime="text/markdown",
+                        "Download Python file", data=python_download(content).encode("utf-8"),
+                        file_name="coding-grinch-explanation.py", mime="text/x-python",
                         key=f"download-{message_key}", icon=":material/download:",
-                        help="Download explanation and code (.md)", on_click="ignore",
+                        help="Download Python code with explanation comments (.py)", on_click="ignore",
                     )
     return retry
 

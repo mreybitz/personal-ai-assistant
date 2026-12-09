@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
+from code_downloads import python_download
+
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
 
@@ -52,13 +54,13 @@ class ChatPresentationTests(unittest.TestCase):
         self.assertEqual(self.app.button[0].label, "Try again")
         self.download.assert_not_called()
 
-    def test_code_download_preserves_the_complete_explanation_and_unicode(self):
+    def test_code_download_is_python_with_explanation_comments_and_unicode(self):
         answer = 'It prints a snowman.\n\n```python\nprint("☃")\n```\n\nEven the Whos can read this.'
         self.submit(answer)
         options = self.download.call_args.kwargs
-        self.assertEqual(options["data"].decode("utf-8"), answer)
-        self.assertEqual(options["mime"], "text/markdown")
-        self.assertEqual(options["file_name"], "coding-grinch-explanation.md")
+        self.assertEqual(options["data"].decode("utf-8"), python_download(answer))
+        self.assertEqual(options["mime"], "text/x-python")
+        self.assertEqual(options["file_name"], "coding-grinch-explanation.py")
         self.assertEqual(options["icon"], ":material/download:")
         self.assertEqual(options["on_click"], "ignore")
         self.assertEqual(self.api.call_count, 1)

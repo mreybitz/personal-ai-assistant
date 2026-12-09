@@ -11,7 +11,8 @@ in the conversation as expandable code previews.
 
 New chats display an anti-Christmas emblem until the first question is sent.
 Reply icons copy an answer or regenerate the latest answer. Code explanations
-also have a download icon that saves the explanation and code as a Markdown file.
+also have a download icon that saves a Python (.py) file. Python code is preserved,
+and explanations or examples in other languages are included as comments.
 
 Run the application with `streamlit run streamlit_app.py`.
 Run the attachment checks with `python -m unittest discover -s tests -v`.
