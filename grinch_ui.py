@@ -121,10 +121,13 @@ def render_message(role, content, *, message_key, can_retry=False, attachment=No
     with st.chat_message(role):
         if role == "assistant":
             st.html('<span class="grinch-sr-only">Coding Grinch</span>')
-        if role == "user" and attachment is not None:
-            st.write(attachment["question"])
-            with st.expander(f'📎 {attachment["name"]}', expanded=False):
-                st.code(attachment["code"], language=attachment["language"])
+        if role == "user":
+            # Treat questions as literal text so Markdown cannot collapse their spacing.
+            question = attachment["question"] if attachment is not None else content
+            st.html(f'<div class="grinch-question-text">{escape(question)}</div>')
+            if attachment is not None:
+                with st.expander(f'📎 {attachment["name"]}', expanded=False):
+                    st.code(attachment["code"], language=attachment["language"])
         elif role == "assistant":
             has_code = _render_answer(content, code_language)
         else:

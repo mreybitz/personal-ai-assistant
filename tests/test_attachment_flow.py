@@ -1,6 +1,7 @@
 """Exercise file submissions and retry/error history without real API calls."""
 
 from contextlib import ExitStack
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 from types import SimpleNamespace
@@ -64,6 +65,16 @@ class AttachmentFlowTests(unittest.TestCase):
     def test_file_only_submission_asks_for_an_explanation(self):
         self.submit(value(text=""))
         self.assertTrue(self.api.call_args.kwargs["messages"][-1]["content"].startswith("Explain the code in this file."))
+
+    def test_question_with_an_attachment_keeps_its_line_breaks_and_indentation(self):
+        question = 'Explain this:\n\n    Why does this print 32?\n  Keep the spacing.'
+        self.submit(value(text=question))
+        body = self.app.chat_message[0].get("html")[0].proto.body
+        text = []
+        parser = HTMLParser()
+        parser.handle_data = text.append
+        parser.feed(body)
+        self.assertEqual(''.join(text), question)
 
     def test_unfenced_reply_uses_the_attached_files_language(self):
         self.api.return_value.choices[0].message.content = '## Line Explanations\n// Print one\nconsole.log(1);'

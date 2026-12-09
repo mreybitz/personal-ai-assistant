@@ -152,6 +152,12 @@ html, body, #root, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 .st-key-grinch-messages [data-testid="stChatMessageAvatarUser"] {
   display: none;
 }
+.grinch-question-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.5;
+}
 .st-key-grinch-messages [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
   flex: 0 1 auto;
   width: fit-content;

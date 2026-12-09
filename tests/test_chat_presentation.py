@@ -1,6 +1,7 @@
 """Check empty-chat lifecycle and explanation downloads without real API calls."""
 
 from contextlib import ExitStack
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 from types import SimpleNamespace
@@ -102,6 +103,19 @@ class ChatPresentationTests(unittest.TestCase):
         self.submit('A plain reply.')
         self.assertEqual(len(self.app.code), 0)
         self.assertIn('A plain reply.', [element.value for element in self.app.markdown])
+
+    def test_question_keeps_whitespace_and_literal_markdown_and_html(self):
+        question = '\n  # My question\n\n    if x < 2:\n\tprint("<tag> & `code`")\n\n'
+        self.app.chat_input[0].set_value(question).run()
+        self.assertFalse(self.app.exception)
+        body = self.app.chat_message[0].get("html")[0].proto.body
+        text = []
+        parser = HTMLParser()
+        parser.handle_data = text.append
+        parser.feed(body)
+        self.assertEqual(''.join(text), question)
+        self.assertNotIn('<tag>', body)
+        self.assertEqual(self.api.call_args.kwargs["messages"][-1]["content"], question)
 
     def test_copy_icon_keeps_an_accessible_name_and_escaped_reply(self):
         self.submit('<img src=x onerror=alert(1)> & "test"')

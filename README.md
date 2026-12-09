@@ -10,6 +10,7 @@ explanation. UTF-8 and UTF-16 files are supported. Submitted files appear
 in the conversation as expandable code previews.
 
 New chats display an anti-Christmas emblem until the first question is sent.
+Questions preserve the line breaks, blank lines, and indentation the user typed.
 Code answers use syntax-highlighted code boxes with line numbers. Stage and
 line explanations appear as comments alongside the original code.
 Long answers scroll vertically inside the code box, and long lines scroll
