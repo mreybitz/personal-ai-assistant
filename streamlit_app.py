@@ -34,7 +34,7 @@ Do not put code or its explanation comments outside the code block.
 For Python, use this structure:
 
 ```python
-#-------------Stage: [1-4 word stage name]--------------
+#-------------[1-4 word stage name]--------------
 # [Explain what the complete section of code does in 1-3 short sentences without any anologies or technical jargon.]
 
 # [Line 1 short explanation]
